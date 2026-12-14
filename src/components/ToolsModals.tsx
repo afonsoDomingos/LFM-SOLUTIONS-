@@ -752,7 +752,7 @@ export const LensModal: React.FC<{
   );
 };
 
-/* 8. Venda na Plataforma Modal (Publicar Produto com Cloudinary + MongoDB) */
+/* 8. Adicionar Produto ao Catálogo LFM Solutions (Admin) */
 export const SellModal: React.FC<{
   open: boolean;
   onClose: () => void;
@@ -813,7 +813,7 @@ export const SellModal: React.FC<{
       responseRate: 99,
       rating: 5.0,
       readyToShipMz: true,
-      isDropshipping: moq <= 2,
+      hasCeBadge: true,
       variants: ['Padrão'],
       specs: { Origem: 'África do Sul', Garantia: 'LFM Trade Assurance' },
       weightKg: 1.5,
@@ -849,13 +849,13 @@ export const SellModal: React.FC<{
     <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-extrabold text-lg text-slate-900">Publicar Produto (Fornecedor)</h3>
+          <h3 className="font-extrabold text-lg text-slate-900">Adicionar Produto (Admin)</h3>
           <button onClick={onClose} className="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>
         <p className="text-xs text-slate-600 mb-4">
-          Publique o seu produto diretamente na base de dados MongoDB com fotos hospedadas no Cloudinary.
+          Adicione um novo produto diretamente ao catálogo da LFM Solutions.
         </p>
         {sent ? (
           <div className="py-8 text-center text-emerald-600 font-bold text-sm">

@@ -50,7 +50,7 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchTab, setSearchTab] = useState<'products' | 'suppliers' | 'logistics'>('products');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [activeView, setActiveView] = useState<'home' | 'dropshipping' | 'verified' | 'favorites' | 'panel' | 'about'>('home');
+  const [activeView, setActiveView] = useState<'home' | 'verified' | 'favorites' | 'panel' | 'about'>('home');
   const [isBooting, setIsBooting] = useState(true);
 
   // Filters
@@ -232,9 +232,7 @@ export function App() {
   const filteredProducts = useMemo(() => {
     let list = [...products];
 
-    if (activeView === 'dropshipping') {
-      list = list.filter((p) => p.isDropshipping || p.moq <= 2);
-    } else if (activeView === 'verified') {
+    if (activeView === 'verified') {
       list = list.filter((p) => p.verified);
     } else if (activeView === 'favorites') {
       list = list.filter((p) => favorites.includes(p.id));
@@ -562,7 +560,6 @@ export function App() {
         }}
         onOpenLens={() => setLensModalOpen(true)}
         onOpenLogisticsCalc={() => setLogisticsModalOpen(true)}
-        onOpenSellModal={() => setSellModalOpen(true)}
         onSelectCategory={setSelectedCategory}
         activeView={activeView}
         onChangeView={setActiveView}
@@ -634,19 +631,17 @@ export function App() {
               />
             )}
 
-            {/* Sub-page Banner for Dropshipping / Verified / Favorites */}
+            {/* Sub-page Banner for Verified / Favorites */}
             {activeView !== 'home' && (
               <section className="max-w-[1440px] mx-auto px-4 lg:px-6 pt-4">
                 <div className="bg-gradient-to-r from-[#1f1f1f] to-[#e6007a] rounded-2xl p-5 text-white flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h1 className="text-lg sm:text-xl font-extrabold flex items-center gap-2">
-                      {activeView === 'dropshipping' && <><Truck className="w-5 h-5" /> Dropshipping & Baixo MOQ para Moçambique</>}
-                      {activeView === 'verified' && <><ShieldCheck className="w-5 h-5" /> Fabricantes Verificados & Auditados</>}
+                      {activeView === 'verified' && <><ShieldCheck className="w-5 h-5" /> Produtos Verificados LFM Solutions</>}
                       {activeView === 'favorites' && <><Heart className="w-5 h-5" /> Meus Produtos Favoritos</>}
                     </h1>
                     <p className="text-xs text-pink-100 mt-1">
-                      {activeView === 'dropshipping' && 'Encomende a partir de 1 unidade com envio direto para os seus clientes em Moçambique.'}
-                      {activeView === 'verified' && 'Fábricas inspecionadas com capacidade de produção comprovada e Garantia Comercial.'}
+                      {activeView === 'verified' && 'Seleção direta da LFM Solutions importada da África do Sul para Moçambique.'}
                       {activeView === 'favorites' && 'Produtos guardados para comparação de preços e solicitação de cotação.'}
                     </p>
                   </div>
@@ -799,7 +794,6 @@ export function App() {
       <Footer
         onOpenRfq={() => setRfqModalOpen(true)}
         onOpenLogistics={() => setLogisticsModalOpen(true)}
-        onOpenSell={() => setSellModalOpen(true)}
       />
 
       {/* Modals & Drawers */}

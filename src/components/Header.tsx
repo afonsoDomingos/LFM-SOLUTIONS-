@@ -51,10 +51,9 @@ interface HeaderProps {
   onOpenRfq: () => void;
   onOpenLens: () => void;
   onOpenLogisticsCalc: () => void;
-  onOpenSellModal: () => void;
   onSelectCategory: (catId: string | null) => void;
   activeView: string;
-  onChangeView: (view: 'home' | 'dropshipping' | 'verified' | 'favorites' | 'panel' | 'about') => void;
+  onChangeView: (view: 'home' | 'verified' | 'favorites' | 'panel' | 'about') => void;
   favoritesCount: number;
   userName: string;
   userRole: 'admin' | 'buyer';
@@ -80,7 +79,6 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenRfq,
   onOpenLens,
   onOpenLogisticsCalc,
-  onOpenSellModal,
   onSelectCategory,
   activeView,
   onChangeView,
@@ -415,15 +413,6 @@ export const Header: React.FC<HeaderProps> = ({
                     </button>
                     <button
                       onClick={() => {
-                        onChangeView('dropshipping');
-                        setShowUserMenu(false);
-                      }}
-                      className="w-full px-5 py-2.5 text-left hover:bg-pink-50 hover:text-[#e6007a] flex items-center gap-3 cursor-pointer"
-                    >
-                      <Truck className="w-4 h-4 text-slate-400" /> Dropshipping MZ
-                    </button>
-                    <button
-                      onClick={() => {
                         onChangeView('favorites');
                         setShowUserMenu(false);
                       }}
@@ -539,28 +528,6 @@ export const Header: React.FC<HeaderProps> = ({
               Fabricantes verificados
             </button>
 
-            {/* Dropshipping */}
-            <button
-              onMouseEnter={() => {
-                setShowCategoriesMega(false);
-                setShowVerifiedMega(false);
-                setShowAboutMega(false);
-              }}
-              onClick={() => {
-                setShowVerifiedMega(false);
-                setShowCategoriesMega(false);
-                setShowAboutMega(false);
-                onChangeView('dropshipping');
-              }}
-              className={`inline-flex items-center h-8 whitespace-nowrap border-b-2 transition cursor-pointer ${
-                activeView === 'dropshipping'
-                  ? 'text-[#e6007a] border-[#e6007a]'
-                  : 'text-slate-700 border-transparent hover:text-[#e6007a]'
-              }`}
-            >
-              Dropshipping
-            </button>
-
             {/* Calculadora de Frete MZ */}
             <button
               onMouseEnter={() => {
@@ -618,12 +585,6 @@ export const Header: React.FC<HeaderProps> = ({
               className="inline-flex items-center h-8 border-b-2 border-transparent text-slate-700 hover:text-[#e6007a] whitespace-nowrap transition cursor-pointer"
             >
               Solicitar Cotação (RFQ)
-            </button>
-            <button
-              onClick={onOpenSellModal}
-              className="inline-flex items-center h-8 border-b-2 border-transparent text-slate-700 hover:text-[#e6007a] whitespace-nowrap transition cursor-pointer"
-            >
-              Venda na plataforma
             </button>
           </div>
         </div>

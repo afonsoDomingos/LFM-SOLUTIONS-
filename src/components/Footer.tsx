@@ -4,13 +4,11 @@ import { ShieldCheck, Ship, PhoneCall, MapPin, X } from 'lucide-react';
 interface FooterProps {
   onOpenRfq: () => void;
   onOpenLogistics: () => void;
-  onOpenSell: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenRfq,
   onOpenLogistics,
-  onOpenSell,
 }) => {
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showAppModal, setShowAppModal] = useState<'ios' | 'android' | null>(null);
@@ -86,11 +84,11 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div>
-            <h4 className="font-bold text-slate-900 mb-3 text-sm">Venda Connosco</h4>
+            <h4 className="font-bold text-slate-900 mb-3 text-sm">Encomendas & Serviços</h4>
             <ul className="space-y-2">
-              <li><button onClick={onOpenSell} className="hover:text-[#e6007a] cursor-pointer">Tornar-se Fornecedor</button></li>
-              <li><button onClick={onOpenRfq} className="hover:text-[#e6007a] cursor-pointer">Responder a RFQs</button></li>
-              <li><button onClick={onOpenSell} className="hover:text-[#e6007a] cursor-pointer">Programa Dropshipping MZ</button></li>
+              <li><button onClick={onOpenRfq} className="hover:text-[#e6007a] cursor-pointer">Solicitar Cotação (RFQ)</button></li>
+              <li><button onClick={onOpenLogistics} className="hover:text-[#e6007a] cursor-pointer">Simulador de Frete</button></li>
+              <li><button onClick={onOpenRfq} className="hover:text-[#e6007a] cursor-pointer">Encomenda sob Medida</button></li>
             </ul>
 
             {/* App Store & Google Play Badges */}

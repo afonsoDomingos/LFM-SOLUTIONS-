@@ -152,12 +152,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         <div className="flex flex-wrap gap-2.5">
-          <button
-            onClick={onOpenSell}
-            className="px-4 py-2.5 rounded-full bg-white text-[#e6007a] font-bold text-xs flex items-center gap-1.5 hover:bg-pink-50 transition cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> Publicar Produto
-          </button>
+          {userRole === 'admin' && (
+            <button
+              onClick={onOpenSell}
+              className="px-4 py-2.5 rounded-full bg-white text-[#e6007a] font-bold text-xs flex items-center gap-1.5 hover:bg-pink-50 transition cursor-pointer"
+            >
+              <Plus className="w-4 h-4" /> Adicionar Produto
+            </button>
+          )}
           <button
             onClick={onOpenRfq}
             className="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
@@ -312,14 +314,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <div className="text-xs font-bold text-slate-900">Simulador Frete</div>
                 <div className="text-[11px] text-slate-500">CBM + Alfândega MZ</div>
               </button>
-              <button
-                onClick={onOpenSell}
-                className="p-3 rounded-xl bg-pink-50/70 hover:bg-pink-100/70 text-left transition cursor-pointer"
-              >
-                <Store className="w-4 h-4 text-[#e6007a] mb-1" />
-                <div className="text-xs font-bold text-slate-900">Publicar Produto</div>
-                <div className="text-[11px] text-slate-500">Cloudinary + MongoDB</div>
-              </button>
+              {userRole === 'admin' && (
+                <button
+                  onClick={onOpenSell}
+                  className="p-3 rounded-xl bg-pink-50/70 hover:bg-pink-100/70 text-left transition cursor-pointer"
+                >
+                  <Store className="w-4 h-4 text-[#e6007a] mb-1" />
+                  <div className="text-xs font-bold text-slate-900">Adicionar Produto</div>
+                  <div className="text-[11px] text-slate-500">Catálogo LFM Solutions</div>
+                </button>
+              )}
             </div>
           </div>
 
@@ -581,12 +585,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 Clique em qualquer produto para editar/visualizar ou publique um novo item.
               </p>
             </div>
-            <button
-              onClick={onOpenSell}
-              className="px-4 py-2 rounded-full bg-[#e6007a] text-white font-bold text-xs cursor-pointer"
-            >
-              + Publicar Produto
-            </button>
+            {userRole === 'admin' && (
+              <button
+                onClick={onOpenSell}
+                className="px-4 py-2 rounded-full bg-[#e6007a] text-white font-bold text-xs cursor-pointer"
+              >
+                + Adicionar Produto
+              </button>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
