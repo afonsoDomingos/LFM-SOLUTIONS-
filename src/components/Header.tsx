@@ -226,8 +226,9 @@ export const Header: React.FC<HeaderProps> = ({
               {showCartPopover && (
                 <div
                   onMouseLeave={() => setShowCartPopover(false)}
-                  className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 z-50"
+                  className="absolute right-0 top-full pt-2 w-80 z-50"
                 >
+                  <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-5">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-bold text-base text-slate-900">Carrinho de compras</h3>
                     {totalCartItems > 0 && (
@@ -294,6 +295,7 @@ export const Header: React.FC<HeaderProps> = ({
                       </div>
                     </div>
                   )}
+                  </div>
                 </div>
               )}
             </div>
@@ -340,7 +342,8 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
 
               {showUserMenu && (
-                <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 py-3 z-50">
+                <div className="absolute right-0 top-full pt-2 w-72 z-50">
+                  <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 py-3">
                   <div className="px-5 py-2.5 border-b border-slate-100">
                     {isLoggedIn ? (
                       <div className="flex items-center justify-between">
@@ -458,6 +461,7 @@ export const Header: React.FC<HeaderProps> = ({
                       </button>
                     </div>
                   )}
+                  </div>
                 </div>
               )}
             </div>
