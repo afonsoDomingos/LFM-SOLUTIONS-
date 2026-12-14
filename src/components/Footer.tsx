@@ -164,7 +164,6 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs text-slate-600">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <img src="/lfm-logo.svg" alt="App LFM Solutions" className="w-9 h-9 rounded-xl object-contain" />
                 <h3 className="font-extrabold text-base text-slate-900">
                   {showAppModal === 'ios' ? 'App LFM Solutions para iPhone (iOS)' : 'App LFM Solutions para Android'}
                 </h3>

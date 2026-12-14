@@ -534,11 +534,7 @@ export function App() {
         <div className="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center gap-4">
           <div className="relative w-24 h-24 flex items-center justify-center">
             <div className="absolute inset-0 rounded-full border-4 border-pink-100 border-t-[#e6007a] animate-spin" />
-            <img
-              src="/lfm-logo.svg"
-              alt="LFM Solutions"
-              className="w-14 h-14 rounded-2xl object-contain"
-            />
+            <span className="text-lg font-extrabold tracking-tight text-[#1f1f1f]">LFM</span>
           </div>
           <span className="text-xs font-bold tracking-wide text-[#e6007a]">
             LFM Solutions · Importação & Logística
@@ -911,11 +907,6 @@ export function App() {
       {/* PWA Install App Prompt */}
       {showInstallBanner && installPrompt && (
         <div className="fixed bottom-4 right-4 z-40 bg-white border border-pink-200 shadow-2xl rounded-2xl p-4 max-w-xs flex items-center gap-3">
-          <img
-            src="/lfm-logo.svg"
-            alt="LFM Solutions"
-            className="w-10 h-10 rounded-xl object-contain shrink-0"
-          />
           <div className="flex-1 min-w-0">
             <div className="text-xs font-extrabold text-slate-900">Instalar App LFM Solutions</div>
             <div className="text-[11px] text-slate-500">Acesso rápido no seu telemóvel</div>

@@ -172,11 +172,6 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className="flex items-center gap-2.5 shrink-0 cursor-pointer group text-left"
           >
-            <img
-              src="/lfm-logo.svg"
-              alt="LFM Solutions"
-              className="w-10 h-10 rounded-xl object-contain shadow-sm group-hover:scale-105 transition shrink-0 bg-white"
-            />
             <div className="leading-tight">
               <div className="text-lg sm:text-xl font-extrabold tracking-tight text-[#e6007a]">
                 LFM <span className="text-[#1f1f1f]">Solutions</span>
