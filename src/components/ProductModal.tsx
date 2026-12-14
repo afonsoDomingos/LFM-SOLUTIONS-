@@ -74,11 +74,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
         {/* Top Bar */}
         <div className="sticky top-0 bg-white/95 backdrop-blur-sm z-10 px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs text-slate-500">
-            <span className="font-semibold text-[#059669]">{product.supplierName}</span>
+            <span className="font-semibold text-[#e6007a]">{product.supplierName}</span>
             <span>·</span>
             <span>{product.originCity}, {product.originCountry}</span>
             {product.verified && (
-              <span className="inline-flex items-center gap-1 bg-emerald-50 text-[#059669] font-bold px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 bg-pink-50 text-[#e6007a] font-bold px-2 py-0.5 rounded-full">
                 <ShieldCheck className="w-3.5 h-3.5" /> Fabricante Verificado
               </span>
             )}
@@ -136,15 +136,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   <Star className="w-4 h-4 fill-current" /> {product.rating}
                 </span>
                 <span>{product.soldCount} pedidos concluídos</span>
-                <span className="text-[#059669] font-semibold">
+                <span className="text-[#e6007a] font-semibold">
                   Taxa de recompra {product.repurchaseRate}%
                 </span>
                 <span>Resposta: {product.responseRate}%</span>
               </div>
 
               {/* Wholesale Price Tiers (Alibaba Signature) */}
-              <div className="mt-4 bg-emerald-50/60 border border-emerald-100 rounded-2xl p-4">
-                <div className="text-xs font-semibold text-[#059669] mb-2">
+              <div className="mt-4 bg-pink-50/60 border border-pink-100 rounded-2xl p-4">
+                <div className="text-xs font-semibold text-[#e6007a] mb-2">
                   Preços por Quantidade (Atacado em {currency})
                 </div>
                 <div className="grid grid-cols-3 gap-3">
@@ -156,8 +156,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                         onClick={() => setQty(tier.minQty)}
                         className={`p-2.5 rounded-xl border transition cursor-pointer ${
                           isCurrent
-                            ? 'bg-white border-[#059669] shadow-sm'
-                            : 'bg-white/60 border-transparent hover:border-emerald-200'
+                            ? 'bg-white border-[#e6007a] shadow-sm'
+                            : 'bg-white/60 border-transparent hover:border-pink-200'
                         }`}
                       >
                         <div className="text-sm sm:text-base font-extrabold text-slate-900">
@@ -186,7 +186,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       onClick={() => setSelectedVariant(v)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
                         activeVariant === v
-                          ? 'border-[#059669] bg-emerald-50 text-[#059669] font-bold'
+                          ? 'border-[#e6007a] bg-pink-50 text-[#e6007a] font-bold'
                           : 'border-slate-200 text-slate-700 hover:border-slate-300'
                       }`}
                     >
@@ -231,7 +231,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <div className="mt-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#059669]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#e6007a]" />
                     Envio para {selectedLocation.city} ({selectedLocation.port})
                   </span>
                 </div>
@@ -240,15 +240,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     onClick={() => setShippingMethod('sea')}
                     className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                       shippingMethod === 'sea'
-                        ? 'border-[#059669] bg-emerald-50/70'
+                        ? 'border-[#e6007a] bg-pink-50/70'
                         : 'border-slate-200 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-                      <Ship className="w-4 h-4 text-[#059669]" /> Marítimo
+                      <Ship className="w-4 h-4 text-[#e6007a]" /> Marítimo
                     </div>
                     <div className="text-[11px] text-slate-500 mt-0.5">{selectedLocation.seaDays}</div>
-                    <div className="text-xs font-bold text-[#059669] mt-1">
+                    <div className="text-xs font-bold text-[#e6007a] mt-1">
                       {formatPrice(seaFreightMzn, currency)}
                     </div>
                   </button>
@@ -257,15 +257,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     onClick={() => setShippingMethod('air')}
                     className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                       shippingMethod === 'air'
-                        ? 'border-[#059669] bg-emerald-50/70'
+                        ? 'border-[#e6007a] bg-pink-50/70'
                         : 'border-slate-200 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-                      <Plane className="w-4 h-4 text-[#059669]" /> Aéreo Express
+                      <Plane className="w-4 h-4 text-[#e6007a]" /> Aéreo Express
                     </div>
                     <div className="text-[11px] text-slate-500 mt-0.5">{selectedLocation.airDays}</div>
-                    <div className="text-xs font-bold text-[#059669] mt-1">
+                    <div className="text-xs font-bold text-[#e6007a] mt-1">
                       {formatPrice(airFreightMzn, currency)}
                     </div>
                   </button>
@@ -277,7 +277,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       !product.readyToShipMz
                         ? 'opacity-50 cursor-not-allowed border-slate-100 bg-slate-50'
                         : shippingMethod === 'local'
-                        ? 'border-[#059669] bg-emerald-50/70 cursor-pointer'
+                        ? 'border-[#e6007a] bg-pink-50/70 cursor-pointer'
                         : 'border-slate-200 hover:border-slate-300 cursor-pointer'
                     }`}
                   >
@@ -301,7 +301,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <span className="text-slate-600">
                   Mercadoria ({effectiveQty}x) + Frete estimado:
                 </span>
-                <span className="text-lg font-extrabold text-[#059669]">
+                <span className="text-lg font-extrabold text-[#e6007a]">
                   {formatPrice(subtotalMzn + estimatedFreightMzn, currency)}
                 </span>
               </div>
@@ -309,7 +309,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <button
                   onClick={handleAdd}
-                  className="sm:col-span-2 py-3 px-5 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-md cursor-pointer"
+                  className="sm:col-span-2 py-3 px-5 rounded-full bg-[#e6007a] hover:bg-[#c40068] text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-md cursor-pointer"
                 >
                   {addedFeedback ? (
                     <>
@@ -327,7 +327,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     onClose();
                     onContactSupplier(product);
                   }}
-                  className="py-3 px-4 rounded-full border-2 border-[#059669] text-[#059669] hover:bg-emerald-50 font-bold text-sm flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="py-3 px-4 rounded-full border-2 border-[#e6007a] text-[#e6007a] hover:bg-pink-50 font-bold text-sm flex items-center justify-center gap-1.5 transition cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" /> Conversar
                 </button>
@@ -338,7 +338,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   onClose();
                   onRequestSample(product);
                 }}
-                className="w-full py-2 text-xs font-semibold text-slate-600 hover:text-[#059669] underline cursor-pointer"
+                className="w-full py-2 text-xs font-semibold text-slate-600 hover:text-[#e6007a] underline cursor-pointer"
               >
                 Solicitar Amostra ou Cotação Personalizada (RFQ)
               </button>

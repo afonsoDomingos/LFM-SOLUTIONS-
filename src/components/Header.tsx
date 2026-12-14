@@ -136,7 +136,7 @@ export const Header: React.FC<HeaderProps> = ({
     >
       {/* Top Promo Banner (Blue Theme) */}
       {promoVisible && (
-        <div className="bg-gradient-to-r from-[#065f46] via-[#059669] to-[#10b981] text-white text-xs sm:text-sm py-2 px-4 relative">
+        <div className="bg-gradient-to-r from-[#9d0053] via-[#e6007a] to-[#ff1f8f] text-white text-xs sm:text-sm py-2 px-4 relative">
           <div className="max-w-[1440px] mx-auto flex items-center justify-center gap-3 pr-8">
             <span className="font-semibold tracking-wide">
               Prepare-se para 2027: importações rápidas e seguras direto da África do Sul → {selectedLocation.city} ({selectedLocation.port})
@@ -178,8 +178,8 @@ export const Header: React.FC<HeaderProps> = ({
               className="w-10 h-10 rounded-xl object-contain shadow-sm group-hover:scale-105 transition shrink-0 bg-white"
             />
             <div className="leading-tight">
-              <div className="text-lg sm:text-xl font-extrabold tracking-tight text-[#059669]">
-                LFM <span className="text-[#064e3b]">Solutions</span>
+              <div className="text-lg sm:text-xl font-extrabold tracking-tight text-[#e6007a]">
+                LFM <span className="text-[#1f1f1f]">Solutions</span>
               </div>
               <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                 África do Sul → Moçambique
@@ -192,7 +192,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Delivery Location MZ */}
             <button
               onClick={onOpenLocationModal}
-              className="hidden md:flex flex-col items-start hover:text-[#059669] transition cursor-pointer"
+              className="hidden md:flex flex-col items-start hover:text-[#e6007a] transition cursor-pointer"
             >
               <span className="text-[11px] text-slate-500 leading-none">Local de entrega:</span>
               <span className="flex items-center gap-1.5 font-semibold mt-0.5">
@@ -208,7 +208,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Language & Currency */}
             <button
               onClick={onOpenCurrencyModal}
-              className="hidden sm:flex items-center gap-1.5 hover:text-[#059669] font-medium transition cursor-pointer px-2 py-1.5 rounded-lg hover:bg-emerald-50"
+              className="hidden sm:flex items-center gap-1.5 hover:text-[#e6007a] font-medium transition cursor-pointer px-2 py-1.5 rounded-lg hover:bg-pink-50"
             >
               <Globe className="w-4 h-4 text-slate-600" />
               <span>Português-{currency}</span>
@@ -219,12 +219,12 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 onClick={() => setShowCartPopover(!showCartPopover)}
                 onMouseEnter={() => setShowCartPopover(true)}
-                className="relative p-2 rounded-full hover:bg-emerald-50 hover:text-[#059669] transition cursor-pointer"
+                className="relative p-2 rounded-full hover:bg-pink-50 hover:text-[#e6007a] transition cursor-pointer"
                 aria-label="Carrinho de compras"
               >
                 <ShoppingCart className="w-5 h-5" />
                 {totalCartItems > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-[#059669] text-white text-[10px] font-bold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1">
+                  <span className="absolute -top-0.5 -right-0.5 bg-[#e6007a] text-white text-[10px] font-bold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1">
                     {totalCartItems}
                   </span>
                 )}
@@ -238,7 +238,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-bold text-base text-slate-900">Carrinho de compras</h3>
                     {totalCartItems > 0 && (
-                      <span className="text-xs font-semibold text-[#059669]">
+                      <span className="text-xs font-semibold text-[#e6007a]">
                         {totalCartItems} {totalCartItems === 1 ? 'item' : 'itens'}
                       </span>
                     )}
@@ -246,8 +246,8 @@ export const Header: React.FC<HeaderProps> = ({
 
                   {cart.length === 0 ? (
                     <div className="py-5 flex flex-col items-center text-center">
-                      <div className="w-20 h-20 rounded-2xl bg-emerald-50 flex items-center justify-center mb-3">
-                        <Package className="w-10 h-10 text-[#059669]" />
+                      <div className="w-20 h-20 rounded-2xl bg-pink-50 flex items-center justify-center mb-3">
+                        <Package className="w-10 h-10 text-[#e6007a]" />
                       </div>
                       <p className="font-semibold text-slate-800 mb-4">
                         Seu carrinho está vazio
@@ -277,7 +277,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 {item.product.title}
                               </p>
                               <p className="text-[11px] text-slate-500">{item.variant}</p>
-                              <p className="text-xs font-bold text-[#059669] mt-0.5">
+                              <p className="text-xs font-bold text-[#e6007a] mt-0.5">
                                 {item.quantity}x · {formatPrice(item.product.minPriceMzn, currency)}
                               </p>
                             </div>
@@ -287,14 +287,14 @@ export const Header: React.FC<HeaderProps> = ({
                       <div className="border-t border-slate-100 mt-3 pt-3">
                         <div className="flex justify-between text-sm font-bold mb-3">
                           <span>Subtotal estimado:</span>
-                          <span className="text-[#059669]">{formatPrice(totalCartMzn, currency)}</span>
+                          <span className="text-[#e6007a]">{formatPrice(totalCartMzn, currency)}</span>
                         </div>
                         <button
                           onClick={() => {
                             setShowCartPopover(false);
                             onOpenCart();
                           }}
-                          className="w-full py-2.5 px-4 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm transition cursor-pointer"
+                          className="w-full py-2.5 px-4 rounded-full bg-[#e6007a] hover:bg-[#c40068] text-white font-semibold text-sm transition cursor-pointer"
                         >
                           Ir para o carrinho e pagar
                         </button>
@@ -308,7 +308,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Messages */}
             <button
               onClick={onOpenMessages}
-              className="relative p-2 rounded-full hover:bg-emerald-50 hover:text-[#059669] transition cursor-pointer"
+              className="relative p-2 rounded-full hover:bg-pink-50 hover:text-[#e6007a] transition cursor-pointer"
               aria-label="Mensagens"
             >
               <MessageSquare className="w-5 h-5" />
@@ -322,7 +322,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Orders & RFQ */}
             <button
               onClick={onOpenOrders}
-              className="p-2 rounded-full hover:bg-emerald-50 hover:text-[#059669] transition cursor-pointer"
+              className="p-2 rounded-full hover:bg-pink-50 hover:text-[#e6007a] transition cursor-pointer"
               aria-label="Pedidos"
             >
               <ClipboardList className="w-5 h-5" />
@@ -337,7 +337,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <button
                 onClick={() => setShowUserMenu(!showUserMenu)}
-                className="flex items-center gap-1.5 p-2 rounded-full hover:bg-emerald-50 hover:text-[#059669] transition cursor-pointer"
+                className="flex items-center gap-1.5 p-2 rounded-full hover:bg-pink-50 hover:text-[#e6007a] transition cursor-pointer"
                 aria-label="Conta de utilizador"
               >
                 <User className="w-5 h-5" />
@@ -353,11 +353,11 @@ export const Header: React.FC<HeaderProps> = ({
                       <div className="flex items-center justify-between">
                         <div>
                           <p className="font-bold text-base text-slate-900">Oi, {userName}</p>
-                          <p className="text-xs text-[#059669] font-medium">
+                          <p className="text-xs text-[#e6007a] font-medium">
                             {userRole === 'admin' ? 'Administrador Geral' : 'Conta Importador Verificado MZ'}
                           </p>
                         </div>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#059669] text-[10px] font-bold uppercase">
+                        <span className="px-2 py-0.5 rounded-full bg-pink-50 text-[#e6007a] text-[10px] font-bold uppercase">
                           {userRole === 'admin' ? 'ADMIN' : 'VIP'}
                         </span>
                       </div>
@@ -367,7 +367,7 @@ export const Header: React.FC<HeaderProps> = ({
                           onOpenAuthModal();
                           setShowUserMenu(false);
                         }}
-                        className="w-full py-2 rounded-full bg-[#059669] text-white font-semibold text-sm hover:bg-[#047857] transition cursor-pointer"
+                        className="w-full py-2 rounded-full bg-[#e6007a] text-white font-semibold text-sm hover:bg-[#c40068] transition cursor-pointer"
                       >
                         Entrar / Criar Conta
                       </button>
@@ -380,7 +380,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onChangeView('panel');
                         setShowUserMenu(false);
                       }}
-                      className="w-full px-5 py-2.5 text-left hover:bg-emerald-50 hover:text-[#059669] flex items-center gap-3 cursor-pointer"
+                      className="w-full px-5 py-2.5 text-left hover:bg-pink-50 hover:text-[#e6007a] flex items-center gap-3 cursor-pointer"
                     >
                       <Building2 className="w-4 h-4 text-slate-400" /> Meu Painel LFM Solutions
                     </button>
@@ -389,7 +389,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onOpenOrders();
                         setShowUserMenu(false);
                       }}
-                      className="w-full px-5 py-2.5 text-left hover:bg-emerald-50 hover:text-[#059669] flex items-center gap-3 cursor-pointer"
+                      className="w-full px-5 py-2.5 text-left hover:bg-pink-50 hover:text-[#e6007a] flex items-center gap-3 cursor-pointer"
                     >
                       <Package className="w-4 h-4 text-slate-400" /> Pedidos & Rastreio
                     </button>
@@ -398,7 +398,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onOpenMessages();
                         setShowUserMenu(false);
                       }}
-                      className="w-full px-5 py-2.5 text-left hover:bg-emerald-50 hover:text-[#059669] flex items-center justify-between cursor-pointer"
+                      className="w-full px-5 py-2.5 text-left hover:bg-pink-50 hover:text-[#e6007a] flex items-center justify-between cursor-pointer"
                     >
                       <span className="flex items-center gap-3">
                         <MessageSquare className="w-4 h-4 text-slate-400" /> Mensagens
@@ -414,7 +414,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onOpenRfq();
                         setShowUserMenu(false);
                       }}
-                      className="w-full px-5 py-2.5 text-left hover:bg-emerald-50 hover:text-[#059669] flex items-center gap-3 cursor-pointer"
+                      className="w-full px-5 py-2.5 text-left hover:bg-pink-50 hover:text-[#e6007a] flex items-center gap-3 cursor-pointer"
                     >
                       <ClipboardList className="w-4 h-4 text-slate-400" /> Solicitação de Cotação (RFQ)
                     </button>
@@ -423,7 +423,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onChangeView('dropshipping');
                         setShowUserMenu(false);
                       }}
-                      className="w-full px-5 py-2.5 text-left hover:bg-emerald-50 hover:text-[#059669] flex items-center gap-3 cursor-pointer"
+                      className="w-full px-5 py-2.5 text-left hover:bg-pink-50 hover:text-[#e6007a] flex items-center gap-3 cursor-pointer"
                     >
                       <Truck className="w-4 h-4 text-slate-400" /> Dropshipping MZ
                     </button>
@@ -432,13 +432,13 @@ export const Header: React.FC<HeaderProps> = ({
                         onChangeView('favorites');
                         setShowUserMenu(false);
                       }}
-                      className="w-full px-5 py-2.5 text-left hover:bg-emerald-50 hover:text-[#059669] flex items-center justify-between cursor-pointer"
+                      className="w-full px-5 py-2.5 text-left hover:bg-pink-50 hover:text-[#e6007a] flex items-center justify-between cursor-pointer"
                     >
                       <span className="flex items-center gap-3">
                         <Heart className="w-4 h-4 text-slate-400" /> Favoritos
                       </span>
                       {favoritesCount > 0 && (
-                        <span className="text-xs font-semibold text-[#059669]">{favoritesCount}</span>
+                        <span className="text-xs font-semibold text-[#e6007a]">{favoritesCount}</span>
                       )}
                     </button>
                     <button
@@ -446,7 +446,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onOpenLocationModal();
                         setShowUserMenu(false);
                       }}
-                      className="w-full px-5 py-2.5 text-left hover:bg-emerald-50 hover:text-[#059669] flex items-center gap-3 cursor-pointer"
+                      className="w-full px-5 py-2.5 text-left hover:bg-pink-50 hover:text-[#e6007a] flex items-center gap-3 cursor-pointer"
                     >
                       <Settings className="w-4 h-4 text-slate-400" /> Conta & Endereço MZ
                     </button>
@@ -459,7 +459,7 @@ export const Header: React.FC<HeaderProps> = ({
                           onOpenAuthModal();
                           setShowUserMenu(false);
                         }}
-                        className="w-full px-5 py-2 text-left text-xs font-semibold text-[#059669] hover:bg-emerald-50 flex items-center gap-3 cursor-pointer"
+                        className="w-full px-5 py-2 text-left text-xs font-semibold text-[#e6007a] hover:bg-pink-50 flex items-center gap-3 cursor-pointer"
                       >
                         <User className="w-4 h-4" /> Trocar de Conta / Admin
                       </button>
@@ -484,7 +484,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex md:hidden items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-100 text-[11px]">
           <button
             onClick={onOpenLocationModal}
-            className="flex items-center gap-1.5 font-semibold text-slate-700 hover:text-[#059669] cursor-pointer"
+            className="flex items-center gap-1.5 font-semibold text-slate-700 hover:text-[#e6007a] cursor-pointer"
           >
             <span className="inline-block w-3.5 h-2.5 rounded-[2px] overflow-hidden border border-slate-200 relative bg-[#007168]">
               <span className="absolute inset-x-0 top-1/3 h-1/3 bg-[#111827] border-y border-white" />
@@ -495,7 +495,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
           <button
             onClick={onOpenCurrencyModal}
-            className="flex items-center gap-1 font-semibold text-[#059669] cursor-pointer"
+            className="flex items-center gap-1 font-semibold text-[#e6007a] cursor-pointer"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>Português-{currency}</span>
@@ -517,7 +517,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setShowVerifiedMega(false);
                 setShowAboutMega(false);
               }}
-              className="inline-flex items-center gap-1.5 h-8 border-b-2 border-transparent text-slate-700 hover:text-[#059669] whitespace-nowrap transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-8 border-b-2 border-transparent text-slate-700 hover:text-[#e6007a] whitespace-nowrap transition cursor-pointer"
             >
               <Menu className="w-4 h-4 shrink-0" />
               <span>Todas as categorias</span>
@@ -537,8 +537,8 @@ export const Header: React.FC<HeaderProps> = ({
               }}
               className={`inline-flex items-center h-8 whitespace-nowrap border-b-2 transition cursor-pointer ${
                 activeView === 'verified' || showVerifiedMega
-                  ? 'text-[#059669] border-[#059669]'
-                  : 'text-slate-700 border-transparent hover:text-[#059669]'
+                  ? 'text-[#e6007a] border-[#e6007a]'
+                  : 'text-slate-700 border-transparent hover:text-[#e6007a]'
               }`}
             >
               Fabricantes verificados
@@ -559,8 +559,8 @@ export const Header: React.FC<HeaderProps> = ({
               }}
               className={`inline-flex items-center h-8 whitespace-nowrap border-b-2 transition cursor-pointer ${
                 activeView === 'dropshipping'
-                  ? 'text-[#059669] border-[#059669]'
-                  : 'text-slate-700 border-transparent hover:text-[#059669]'
+                  ? 'text-[#e6007a] border-[#e6007a]'
+                  : 'text-slate-700 border-transparent hover:text-[#e6007a]'
               }`}
             >
               Dropshipping
@@ -577,9 +577,9 @@ export const Header: React.FC<HeaderProps> = ({
                 setShowVerifiedMega(false);
                 onOpenLogisticsCalc();
               }}
-              className="inline-flex items-center gap-1.5 h-8 border-b-2 border-transparent text-slate-700 hover:text-[#059669] whitespace-nowrap transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-8 border-b-2 border-transparent text-slate-700 hover:text-[#e6007a] whitespace-nowrap transition cursor-pointer"
             >
-              <Truck className="w-4 h-4 text-[#059669] shrink-0" />
+              <Truck className="w-4 h-4 text-[#e6007a] shrink-0" />
               <span>Simulador Frete & Alfândega MZ</span>
             </button>
 
@@ -598,8 +598,8 @@ export const Header: React.FC<HeaderProps> = ({
               }}
               className={`inline-flex items-center h-8 whitespace-nowrap border-b-2 transition cursor-pointer ${
                 activeView === 'about' || showAboutMega
-                  ? 'text-[#059669] border-[#059669]'
-                  : 'text-slate-700 border-transparent hover:text-[#059669]'
+                  ? 'text-[#e6007a] border-[#e6007a]'
+                  : 'text-slate-700 border-transparent hover:text-[#e6007a]'
               }`}
             >
               Sobre Nós
@@ -612,21 +612,21 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => onChangeView('panel')}
               className={`inline-flex items-center h-8 border-b-2 whitespace-nowrap transition cursor-pointer ${
                 activeView === 'panel'
-                  ? 'text-[#059669] border-[#059669]'
-                  : 'text-slate-700 border-transparent hover:text-[#059669]'
+                  ? 'text-[#e6007a] border-[#e6007a]'
+                  : 'text-slate-700 border-transparent hover:text-[#e6007a]'
               }`}
             >
               Dashboard
             </button>
             <button
               onClick={onOpenRfq}
-              className="inline-flex items-center h-8 border-b-2 border-transparent text-slate-700 hover:text-[#059669] whitespace-nowrap transition cursor-pointer"
+              className="inline-flex items-center h-8 border-b-2 border-transparent text-slate-700 hover:text-[#e6007a] whitespace-nowrap transition cursor-pointer"
             >
               Solicitar Cotação (RFQ)
             </button>
             <button
               onClick={onOpenSellModal}
-              className="inline-flex items-center h-8 border-b-2 border-transparent text-slate-700 hover:text-[#059669] whitespace-nowrap transition cursor-pointer"
+              className="inline-flex items-center h-8 border-b-2 border-transparent text-slate-700 hover:text-[#e6007a] whitespace-nowrap transition cursor-pointer"
             >
               Venda na plataforma
             </button>
@@ -639,7 +639,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={() => onSearchTabChange('products')}
               className={`cursor-pointer transition ${
-                searchTab === 'products' ? 'text-[#059669] underline underline-offset-4' : 'text-slate-500 hover:text-slate-800'
+                searchTab === 'products' ? 'text-[#e6007a] underline underline-offset-4' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
               Produtos
@@ -647,7 +647,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={() => onSearchTabChange('suppliers')}
               className={`cursor-pointer transition ${
-                searchTab === 'suppliers' ? 'text-[#059669] underline underline-offset-4' : 'text-slate-500 hover:text-slate-800'
+                searchTab === 'suppliers' ? 'text-[#e6007a] underline underline-offset-4' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
               Fabricantes
@@ -658,7 +658,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onOpenLogisticsCalc();
               }}
               className={`cursor-pointer transition ${
-                searchTab === 'logistics' ? 'text-[#059669] underline underline-offset-4' : 'text-slate-500 hover:text-slate-800'
+                searchTab === 'logistics' ? 'text-[#e6007a] underline underline-offset-4' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
               Logística & Contentores
@@ -667,7 +667,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <div
             className={`flex items-center bg-white rounded-full border-2 transition-shadow ${
-              searchFocused ? 'border-[#059669] shadow-lg ring-4 ring-emerald-500/10' : 'border-[#059669]'
+              searchFocused ? 'border-[#e6007a] shadow-lg ring-4 ring-pink-500/10' : 'border-[#e6007a]'
             } p-1 pl-4`}
           >
             <input
@@ -694,7 +694,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setSearchFocused(false);
                 onOpenLens();
               }}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-[#059669] border-l border-slate-200 cursor-pointer"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-[#e6007a] border-l border-slate-200 cursor-pointer"
             >
               <Camera className="w-4 h-4" />
               <span>Buscar com imagem</span>
@@ -702,7 +702,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => setSearchFocused(false)}
-              className="flex items-center gap-1.5 bg-gradient-to-r from-[#059669] to-[#10b981] hover:from-[#047857] hover:to-[#059669] text-white font-semibold text-sm px-5 sm:px-7 py-2 rounded-full transition cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 bg-gradient-to-r from-[#e6007a] to-[#ff1f8f] hover:from-[#c40068] hover:to-[#e6007a] text-white font-semibold text-sm px-5 sm:px-7 py-2 rounded-full transition cursor-pointer shrink-0"
             >
               <Search className="w-4 h-4" />
               <span>Buscar</span>
@@ -713,7 +713,7 @@ export const Header: React.FC<HeaderProps> = ({
           {searchFocused && (
             <div className="absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 z-50">
               <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#059669]">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#e6007a]">
                   <Sparkles className="w-4 h-4" />
                   <span>Navegue por requisitos complexos com a Deep Search</span>
                 </div>
@@ -728,18 +728,18 @@ export const Header: React.FC<HeaderProps> = ({
                       onSearchChange(term);
                       setSearchFocused(false);
                     }}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#059669] hover:bg-emerald-50/50 text-xs sm:text-sm text-slate-700 transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#e6007a] hover:bg-pink-50/50 text-xs sm:text-sm text-slate-700 transition cursor-pointer"
                   >
-                    <Search className="w-3.5 h-3.5 text-[#059669]" />
+                    <Search className="w-3.5 h-3.5 text-[#e6007a]" />
                     <span>{term}</span>
                   </button>
                 ))}
               </div>
 
-              <div className="bg-emerald-50/70 rounded-xl p-3.5 flex items-center justify-between gap-4 border border-emerald-100">
+              <div className="bg-pink-50/70 rounded-xl p-3.5 flex items-center justify-between gap-4 border border-pink-100">
                 <div>
                   <div className="flex items-center gap-2 font-bold text-sm text-slate-900">
-                    <Camera className="w-4 h-4 text-[#059669]" />
+                    <Camera className="w-4 h-4 text-[#e6007a]" />
                     <span>Pesquise com o LFM Lens</span>
                   </div>
                   <p className="text-xs text-slate-600 mt-0.5">
@@ -751,7 +751,7 @@ export const Header: React.FC<HeaderProps> = ({
                     setSearchFocused(false);
                     onOpenLens();
                   }}
-                  className="shrink-0 text-xs font-semibold text-[#059669] hover:underline cursor-pointer"
+                  className="shrink-0 text-xs font-semibold text-[#e6007a] hover:underline cursor-pointer"
                 >
                   Testar LFM Lens →
                 </button>
@@ -766,14 +766,14 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="border-t border-slate-200 bg-white shadow-xl">
           <div className="max-w-[1440px] mx-auto px-6 py-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {CATEGORIES.map((cat: Category) => (
-              <div key={cat.id} className="p-3 rounded-xl hover:bg-emerald-50/60 transition">
+              <div key={cat.id} className="p-3 rounded-xl hover:bg-pink-50/60 transition">
                 <button
                   onClick={() => {
                     onSelectCategory(cat.id);
                     onChangeView('home');
                     setShowCategoriesMega(false);
                   }}
-                  className="font-bold text-sm text-[#064e3b] hover:text-[#059669] mb-1.5 block text-left cursor-pointer"
+                  className="font-bold text-sm text-[#1f1f1f] hover:text-[#e6007a] mb-1.5 block text-left cursor-pointer"
                 >
                   {cat.name}
                 </button>
@@ -786,7 +786,7 @@ export const Header: React.FC<HeaderProps> = ({
                           onChangeView('home');
                           setShowCategoriesMega(false);
                         }}
-                        className="text-xs text-slate-600 hover:text-[#059669] text-left cursor-pointer"
+                        className="text-xs text-slate-600 hover:text-[#e6007a] text-left cursor-pointer"
                       >
                         {sub}
                       </button>
@@ -804,22 +804,22 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="border-t border-slate-200 bg-white shadow-2xl">
           <div className="max-w-[1440px] mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Left Blue Gradient Card */}
-            <div className="lg:col-span-4 bg-gradient-to-br from-[#d1fae5] via-[#ecfdf5] to-[#a7f3d0] rounded-2xl p-6 flex flex-col justify-between">
+            <div className="lg:col-span-4 bg-gradient-to-br from-[#fce7f3] via-[#fdf2f8] to-[#fbcfe8] rounded-2xl p-6 flex flex-col justify-between">
               <div>
-                <h3 className="text-xl font-extrabold text-[#064e3b] leading-snug">
+                <h3 className="text-xl font-extrabold text-[#1f1f1f] leading-snug">
                   Seu acesso direto a fábricas verificadas
                 </h3>
                 <div className="grid grid-cols-3 gap-3 mt-5">
                   <div>
-                    <div className="text-xl font-extrabold text-[#064e3b]">+34 mil</div>
+                    <div className="text-xl font-extrabold text-[#1f1f1f]">+34 mil</div>
                     <div className="text-[11px] text-slate-600 leading-tight">Fabricantes verificados</div>
                   </div>
                   <div>
-                    <div className="text-xl font-extrabold text-[#064e3b]">+5 mil</div>
+                    <div className="text-xl font-extrabold text-[#1f1f1f]">+5 mil</div>
                     <div className="text-[11px] text-slate-600 leading-tight">Indústrias presentes</div>
                   </div>
                   <div>
-                    <div className="text-xl font-extrabold text-[#064e3b]">78</div>
+                    <div className="text-xl font-extrabold text-[#1f1f1f]">78</div>
                     <div className="text-[11px] text-slate-600 leading-tight">Serviços especializados</div>
                   </div>
                 </div>
@@ -829,7 +829,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onChangeView('verified');
                   setShowVerifiedMega(false);
                 }}
-                className="mt-6 w-fit bg-[#064e3b] hover:bg-[#059669] text-white font-semibold text-xs px-5 py-2.5 rounded-full transition cursor-pointer"
+                className="mt-6 w-fit bg-[#1f1f1f] hover:bg-[#e6007a] text-white font-semibold text-xs px-5 py-2.5 rounded-full transition cursor-pointer"
               >
                 Explorar agora
               </button>
@@ -842,13 +842,13 @@ export const Header: React.FC<HeaderProps> = ({
                   onChangeView('verified');
                   setShowVerifiedMega(false);
                 }}
-                className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#059669] to-[#064e3b] text-white p-4 flex flex-col justify-end min-h-[180px] cursor-pointer group"
+                className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#e6007a] to-[#1f1f1f] text-white p-4 flex flex-col justify-end min-h-[180px] cursor-pointer group"
               >
                 <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 flex items-center justify-center">
                   <Search className="w-5 h-5" />
                 </div>
                 <p className="font-bold text-sm leading-snug">Busca inteligente por fábricas</p>
-                <span className="mt-2 inline-flex w-7 h-7 rounded-full bg-white text-[#059669] items-center justify-center group-hover:translate-x-1 transition">
+                <span className="mt-2 inline-flex w-7 h-7 rounded-full bg-white text-[#e6007a] items-center justify-center group-hover:translate-x-1 transition">
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
@@ -858,13 +858,13 @@ export const Header: React.FC<HeaderProps> = ({
                   onChangeView('verified');
                   setShowVerifiedMega(false);
                 }}
-                className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#047857] to-[#0f172a] text-white p-4 flex flex-col justify-end min-h-[180px] cursor-pointer group"
+                className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#c40068] to-[#0f172a] text-white p-4 flex flex-col justify-end min-h-[180px] cursor-pointer group"
               >
                 <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 flex items-center justify-center">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <p className="font-bold text-sm leading-snug">Ranking dos melhores fabricantes</p>
-                <span className="mt-2 inline-flex w-7 h-7 rounded-full bg-white text-[#059669] items-center justify-center group-hover:translate-x-1 transition">
+                <span className="mt-2 inline-flex w-7 h-7 rounded-full bg-white text-[#e6007a] items-center justify-center group-hover:translate-x-1 transition">
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
@@ -874,13 +874,13 @@ export const Header: React.FC<HeaderProps> = ({
                   onOpenRfq();
                   setShowVerifiedMega(false);
                 }}
-                className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#0d9488] to-[#064e3b] text-white p-4 flex flex-col justify-end min-h-[180px] cursor-pointer group"
+                className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#db006f] to-[#1f1f1f] text-white p-4 flex flex-col justify-end min-h-[180px] cursor-pointer group"
               >
                 <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 flex items-center justify-center">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <p className="font-bold text-sm leading-snug">Amostras direto da fábrica</p>
-                <span className="mt-2 inline-flex w-7 h-7 rounded-full bg-white text-[#059669] items-center justify-center group-hover:translate-x-1 transition">
+                <span className="mt-2 inline-flex w-7 h-7 rounded-full bg-white text-[#e6007a] items-center justify-center group-hover:translate-x-1 transition">
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
@@ -892,22 +892,22 @@ export const Header: React.FC<HeaderProps> = ({
                 <h4 className="font-bold text-sm text-slate-900 mb-3">Outros destaques</h4>
                 <ul className="space-y-2.5 text-xs text-slate-700">
                   <li>
-                    <button onClick={() => { onOpenRfq(); setShowVerifiedMega(false); }} className="hover:text-[#059669] cursor-pointer">
+                    <button onClick={() => { onOpenRfq(); setShowVerifiedMega(false); }} className="hover:text-[#e6007a] cursor-pointer">
                       Central de amostras
                     </button>
                   </li>
                   <li>
-                    <button onClick={() => { onOpenRfq(); setShowVerifiedMega(false); }} className="hover:text-[#059669] cursor-pointer">
+                    <button onClick={() => { onOpenRfq(); setShowVerifiedMega(false); }} className="hover:text-[#e6007a] cursor-pointer">
                       Personalização rápida (OEM)
                     </button>
                   </li>
                   <li>
-                    <button onClick={() => { onOpenLogisticsCalc(); setShowVerifiedMega(false); }} className="hover:text-[#059669] cursor-pointer">
+                    <button onClick={() => { onOpenLogisticsCalc(); setShowVerifiedMega(false); }} className="hover:text-[#e6007a] cursor-pointer">
                       Consolidação África do Sul → MZ
                     </button>
                   </li>
                   <li>
-                    <button onClick={() => { onChangeView('verified'); setShowVerifiedMega(false); }} className="hover:text-[#059669] cursor-pointer">
+                    <button onClick={() => { onChangeView('verified'); setShowVerifiedMega(false); }} className="hover:text-[#e6007a] cursor-pointer">
                       Feiras comerciais (Canton Fair)
                     </button>
                   </li>
@@ -944,7 +944,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                   />
                 </div>
-                <h4 className="font-bold text-sm text-slate-900 group-hover:text-[#059669] transition">
+                <h4 className="font-bold text-sm text-slate-900 group-hover:text-[#e6007a] transition">
                   Por que escolher a LFM Solutions
                 </h4>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
@@ -966,7 +966,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                   />
                 </div>
-                <h4 className="font-bold text-sm text-slate-900 group-hover:text-[#059669] transition">
+                <h4 className="font-bold text-sm text-slate-900 group-hover:text-[#e6007a] transition">
                   Proteção do pedido
                 </h4>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
@@ -988,7 +988,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                   />
                 </div>
-                <h4 className="font-bold text-sm text-slate-900 group-hover:text-[#059669] transition">
+                <h4 className="font-bold text-sm text-slate-900 group-hover:text-[#e6007a] transition">
                   Consolidação & Alfândega MZ
                 </h4>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">

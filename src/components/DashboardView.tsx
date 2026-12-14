@@ -129,9 +129,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <section className="max-w-[1440px] mx-auto px-4 lg:px-6 py-6 space-y-6">
       {/* Top Hero Banner */}
-      <div className="bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#059669] rounded-3xl p-6 sm:p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-lg">
+      <div className="bg-gradient-to-r from-[#1f1f1f] via-[#c40068] to-[#e6007a] rounded-3xl p-6 sm:p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-lg">
         <div>
-          <div className="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-bold text-emerald-100 mb-2">
+          <div className="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-bold text-pink-100 mb-2">
             <ShieldCheck className="w-4 h-4" />
             {userRole === 'admin'
               ? 'Painel Administrativo · LFM Solutions'
@@ -140,7 +140,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <h1 className="text-2xl sm:text-3xl font-extrabold">
             Bem-vindo, {isLoggedIn ? userName : 'Visitante'}
           </h1>
-          <p className="text-xs sm:text-sm text-emerald-100 mt-1 flex flex-wrap items-center gap-2">
+          <p className="text-xs sm:text-sm text-pink-100 mt-1 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5" /> {selectedLocation.city} ({selectedLocation.port})
             </span>
@@ -154,7 +154,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="flex flex-wrap gap-2.5">
           <button
             onClick={onOpenSell}
-            className="px-4 py-2.5 rounded-full bg-white text-[#059669] font-bold text-xs flex items-center gap-1.5 hover:bg-emerald-50 transition cursor-pointer"
+            className="px-4 py-2.5 rounded-full bg-white text-[#e6007a] font-bold text-xs flex items-center gap-1.5 hover:bg-pink-50 transition cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Publicar Produto
           </button>
@@ -178,7 +178,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Volume Importado</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-pink-50 text-[#e6007a] flex items-center justify-center">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
@@ -192,27 +192,27 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
         <div
           onClick={() => setTab('orders')}
-          className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#059669] shadow-xs cursor-pointer transition"
+          className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#e6007a] shadow-xs cursor-pointer transition"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Pedidos & Contentores</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-pink-50 text-[#e6007a] flex items-center justify-center">
               <Package className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-extrabold text-slate-900 mt-2">{orders.length}</div>
-          <div className="text-[11px] text-[#059669] font-semibold mt-1">
+          <div className="text-[11px] text-[#e6007a] font-semibold mt-1">
             Ver rastreio Maputo / Beira / Nacala →
           </div>
         </div>
 
         <div
           onClick={() => setTab('rfqs')}
-          className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#059669] shadow-xs cursor-pointer transition"
+          className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#e6007a] shadow-xs cursor-pointer transition"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Cotações (RFQ)</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-pink-50 text-[#e6007a] flex items-center justify-center">
               <ClipboardList className="w-4 h-4" />
             </div>
           </div>
@@ -225,12 +225,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Mensagens & Favoritos</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-pink-50 text-[#e6007a] flex items-center justify-center">
               <MessageSquare className="w-4 h-4" />
             </div>
           </div>
           <div className="flex items-center gap-4 mt-2">
-            <button onClick={onOpenMessages} className="text-left hover:text-[#059669] cursor-pointer">
+            <button onClick={onOpenMessages} className="text-left hover:text-[#e6007a] cursor-pointer">
               <span className="text-xl font-extrabold text-slate-900 block">{chatsCount}</span>
               <span className="text-[11px] text-slate-500">Conversas</span>
             </button>
@@ -259,7 +259,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             onClick={() => setTab(t.id as DashTab)}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
               tab === t.id
-                ? 'bg-[#059669] text-white shadow-xs'
+                ? 'bg-[#e6007a] text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -292,7 +292,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <div key={o.id} className="flex-1 flex flex-col items-center gap-2">
                     <div
                       style={{ height: `${Math.max(15, Math.round((o.totalMzn / maxOrderMzn) * 100))}%` }}
-                      className="w-full max-w-[36px] rounded-t-xl bg-gradient-to-t from-[#059669] to-[#60a5fa] transition-all"
+                      className="w-full max-w-[36px] rounded-t-xl bg-gradient-to-t from-[#e6007a] to-[#60a5fa] transition-all"
                       title={formatPrice(o.totalMzn, currency)}
                     />
                     <span className="text-[10px] font-semibold text-slate-500 pb-2 truncate max-w-[56px]">
@@ -306,17 +306,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 onClick={onOpenLogistics}
-                className="p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 text-left transition cursor-pointer"
+                className="p-3 rounded-xl bg-pink-50/70 hover:bg-pink-100/70 text-left transition cursor-pointer"
               >
-                <Calculator className="w-4 h-4 text-[#059669] mb-1" />
+                <Calculator className="w-4 h-4 text-[#e6007a] mb-1" />
                 <div className="text-xs font-bold text-slate-900">Simulador Frete</div>
                 <div className="text-[11px] text-slate-500">CBM + Alfândega MZ</div>
               </button>
               <button
                 onClick={onOpenSell}
-                className="p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 text-left transition cursor-pointer"
+                className="p-3 rounded-xl bg-pink-50/70 hover:bg-pink-100/70 text-left transition cursor-pointer"
               >
-                <Store className="w-4 h-4 text-[#059669] mb-1" />
+                <Store className="w-4 h-4 text-[#e6007a] mb-1" />
                 <div className="text-xs font-bold text-slate-900">Publicar Produto</div>
                 <div className="text-[11px] text-slate-500">Cloudinary + MongoDB</div>
               </button>
@@ -327,11 +327,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
-                <Ship className="w-4 h-4 text-[#059669]" /> Rastreio Logístico em Tempo Real
+                <Ship className="w-4 h-4 text-[#e6007a]" /> Rastreio Logístico em Tempo Real
               </h3>
               <button
                 onClick={() => setTab('orders')}
-                className="text-xs font-semibold text-[#059669] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#e6007a] hover:underline cursor-pointer"
               >
                 Ver todos
               </button>
@@ -351,7 +351,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     />
                     <div>
                       <div className="text-xs font-extrabold text-slate-900">
-                        {ord.id} · <span className="text-[#059669]">{ord.trackingCode}</span>
+                        {ord.id} · <span className="text-[#e6007a]">{ord.trackingCode}</span>
                       </div>
                       <div className="text-xs text-slate-600 line-clamp-1">
                         {ord.items[0]?.title}
@@ -364,7 +364,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <span className="inline-block px-2.5 py-1 rounded-full bg-emerald-50 text-[#059669] text-[11px] font-bold">
+                    <span className="inline-block px-2.5 py-1 rounded-full bg-pink-50 text-[#e6007a] text-[11px] font-bold">
                       {ord.status}
                     </span>
                     <div className="text-xs font-extrabold text-slate-900 mt-1">
@@ -377,7 +377,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
             <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
               <span className="flex items-center gap-1.5">
-                <CreditCard className="w-4 h-4 text-[#059669]" />
+                <CreditCard className="w-4 h-4 text-[#e6007a]" />
                 Métodos ativos: M-Pesa, e-Mola, Millennium BIM, BCI
               </span>
               <span className="flex items-center gap-1 text-emerald-600 font-semibold">
@@ -404,7 +404,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 value={orderSearch}
                 onChange={(e) => setOrderSearch(e.target.value)}
                 placeholder="Pesquisar pedido, email ou rastreio..."
-                className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-[#059669]"
+                className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-[#e6007a]"
               />
               <select
                 value={orderFilter}
@@ -457,7 +457,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                             paymentStatus: e.target.value as Order['paymentStatus'],
                           })
                         }
-                        className="mt-1 px-2 py-0.5 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 font-bold text-[10px] outline-none"
+                        className="mt-1 px-2 py-0.5 rounded-lg border border-pink-200 bg-pink-50 text-emerald-700 font-bold text-[10px] outline-none"
                       >
                         <option value="Pago (Stripe)">Pago (Stripe)</option>
                         <option value="Pago (M-Pesa/e-Mola)">Pago (M-Pesa/e-Mola)</option>
@@ -477,7 +477,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         onChange={(e) =>
                           onUpdateOrder(ord.id, { status: e.target.value as Order['status'] })
                         }
-                        className="px-2.5 py-1 rounded-xl border border-emerald-200 bg-emerald-50 text-[#059669] font-bold text-[11px] outline-none"
+                        className="px-2.5 py-1 rounded-xl border border-pink-200 bg-pink-50 text-[#e6007a] font-bold text-[11px] outline-none"
                       >
                         <option value="Aguardando Pagamento">Aguardando Pagamento</option>
                         <option value="Em Trânsito Marítimo">Em Trânsito Marítimo</option>
@@ -486,12 +486,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         <option value="Entregue">Entregue</option>
                       </select>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-[#059669] font-bold text-[11px]">
+                      <span className="px-2.5 py-1 rounded-full bg-pink-50 text-[#e6007a] font-bold text-[11px]">
                         {ord.status}
                       </span>
                     )}
                   </td>
-                  <td className="py-3 text-right font-extrabold text-[#059669]">
+                  <td className="py-3 text-right font-extrabold text-[#e6007a]">
                     <div className="flex items-center justify-end gap-2">
                       <span>{formatPrice(ord.totalMzn, currency)}</span>
                       {userRole === 'admin' && (
@@ -521,7 +521,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </h3>
             <button
               onClick={onOpenRfq}
-              className="px-4 py-2 rounded-full bg-[#059669] text-white font-bold text-xs cursor-pointer"
+              className="px-4 py-2 rounded-full bg-[#e6007a] text-white font-bold text-xs cursor-pointer"
             >
               + Nova Cotação
             </button>
@@ -530,7 +530,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {rfqs.map((r) => (
               <div key={r.id} className="p-4 rounded-2xl border border-slate-200 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-[#059669]">{r.id}</span>
+                  <span className="text-xs font-extrabold text-[#e6007a]">{r.id}</span>
                   <div className="flex items-center gap-1.5">
                     {userRole === 'admin' ? (
                       <select
@@ -538,14 +538,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         onChange={(e) =>
                           onUpdateRfqStatus(r.id, e.target.value as RfqRequest['status'])
                         }
-                        className="px-2 py-0.5 rounded-xl border border-emerald-200 bg-emerald-50 text-[#059669] text-[11px] font-bold outline-none"
+                        className="px-2 py-0.5 rounded-xl border border-pink-200 bg-pink-50 text-[#e6007a] text-[11px] font-bold outline-none"
                       >
                         <option value="Aguardando Cotações">Aguardando Cotações</option>
                         <option value="3 Cotações Recebidas">3 Cotações Recebidas</option>
                         <option value="Em Negociação">Em Negociação</option>
                       </select>
                     ) : (
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#059669] text-[11px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-pink-50 text-[#e6007a] text-[11px] font-bold">
                         {r.status}
                       </span>
                     )}
@@ -583,7 +583,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             <button
               onClick={onOpenSell}
-              className="px-4 py-2 rounded-full bg-[#059669] text-white font-bold text-xs cursor-pointer"
+              className="px-4 py-2 rounded-full bg-[#e6007a] text-white font-bold text-xs cursor-pointer"
             >
               + Publicar Produto
             </button>
@@ -594,7 +594,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div
                 key={p.id}
                 onClick={() => onSelectProduct(p)}
-                className="p-3 rounded-2xl border border-slate-200 hover:border-[#059669] flex items-center gap-3 cursor-pointer transition"
+                className="p-3 rounded-2xl border border-slate-200 hover:border-[#e6007a] flex items-center gap-3 cursor-pointer transition"
               >
                 <img
                   src={p.image}
@@ -606,7 +606,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <div className="text-[11px] text-slate-500">
                     {p.supplierName} · MOQ {p.moq}
                   </div>
-                  <div className="text-xs font-extrabold text-[#059669] mt-0.5">
+                  <div className="text-xs font-extrabold text-[#e6007a] mt-0.5">
                     {formatPrice(p.minPriceMzn, currency)}
                   </div>
                 </div>
@@ -621,7 +621,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         setEditMoq(p.moq);
                       }}
                       title="Editar produto"
-                      className="p-2 rounded-xl text-slate-400 hover:text-[#059669] hover:bg-emerald-50 cursor-pointer"
+                      className="p-2 rounded-xl text-slate-400 hover:text-[#e6007a] hover:bg-pink-50 cursor-pointer"
                     >
                       <Pencil className="w-4 h-4" />
                     </button>
@@ -646,7 +646,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {tab === 'users' && userRole === 'admin' && (
         <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-5">
           <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#059669]" />
+            <Users className="w-5 h-5 text-[#e6007a]" />
             <h3 className="font-extrabold text-base text-slate-900">
               Gestão de Utilizadores (MongoDB)
             </h3>
@@ -661,7 +661,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               setNewUserEmail('');
               setNewUserPass('');
             }}
-            className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100"
+            className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-pink-50/50 p-4 rounded-2xl border border-pink-100"
           >
             <input
               required
@@ -688,7 +688,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-[#059669] text-white font-bold text-xs hover:bg-[#047857] cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#e6007a] text-white font-bold text-xs hover:bg-[#c40068] cursor-pointer"
             >
               + Criar Utilizador
             </button>
@@ -776,7 +776,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   });
                   setEditingProduct(null);
                 }}
-                className="w-full py-2.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm cursor-pointer"
+                className="w-full py-2.5 rounded-full bg-[#e6007a] hover:bg-[#c40068] text-white font-bold text-sm cursor-pointer"
               >
                 Guardar Alterações no MongoDB
               </button>

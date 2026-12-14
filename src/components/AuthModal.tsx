@@ -48,7 +48,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onAuthSucce
       <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-pink-50 text-[#e6007a] flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -74,7 +74,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onAuthSucce
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Nome completo ou Empresa"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#059669]"
+                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
               />
             </div>
           )}
@@ -87,7 +87,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onAuthSucce
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email (ex: admin@lfmsolutions.co.mz)"
-              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#059669]"
+              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
             />
           </div>
 
@@ -99,7 +99,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onAuthSucce
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Senha"
-              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#059669]"
+              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
             />
           </div>
 
@@ -112,7 +112,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onAuthSucce
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm transition cursor-pointer disabled:opacity-50"
+            className="w-full py-2.5 rounded-full bg-[#e6007a] hover:bg-[#c40068] text-white font-bold text-sm transition cursor-pointer disabled:opacity-50"
           >
             {loading ? 'A verificar...' : mode === 'login' ? 'Entrar' : 'Criar Conta'}
           </button>
@@ -127,7 +127,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onAuthSucce
                   setMode('register');
                   setError('');
                 }}
-                className="text-[#059669] font-bold hover:underline cursor-pointer"
+                className="text-[#e6007a] font-bold hover:underline cursor-pointer"
               >
                 Registar-se
               </button>
@@ -140,7 +140,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onAuthSucce
                   setMode('login');
                   setError('');
                 }}
-                className="text-[#059669] font-bold hover:underline cursor-pointer"
+                className="text-[#e6007a] font-bold hover:underline cursor-pointer"
               >
                 Iniciar Sessão
               </button>

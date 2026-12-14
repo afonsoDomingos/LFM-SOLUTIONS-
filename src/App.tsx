@@ -531,14 +531,14 @@ export function App() {
       {isBooting && (
         <div className="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center gap-4">
           <div className="relative w-24 h-24 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full border-4 border-emerald-100 border-t-[#059669] animate-spin" />
+            <div className="absolute inset-0 rounded-full border-4 border-pink-100 border-t-[#e6007a] animate-spin" />
             <img
               src="/lfm-logo.svg"
               alt="LFM Solutions"
               className="w-14 h-14 rounded-2xl object-contain"
             />
           </div>
-          <span className="text-xs font-bold tracking-wide text-[#059669]">
+          <span className="text-xs font-bold tracking-wide text-[#e6007a]">
             LFM Solutions · Importação & Logística
           </span>
         </div>
@@ -639,14 +639,14 @@ export function App() {
             {/* Sub-page Banner for Dropshipping / Verified / Favorites */}
             {activeView !== 'home' && (
               <section className="max-w-[1440px] mx-auto px-4 lg:px-6 pt-4">
-                <div className="bg-gradient-to-r from-[#064e3b] to-[#059669] rounded-2xl p-5 text-white flex flex-wrap items-center justify-between gap-4">
+                <div className="bg-gradient-to-r from-[#1f1f1f] to-[#e6007a] rounded-2xl p-5 text-white flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h1 className="text-lg sm:text-xl font-extrabold flex items-center gap-2">
                       {activeView === 'dropshipping' && <><Truck className="w-5 h-5" /> Dropshipping & Baixo MOQ para Moçambique</>}
                       {activeView === 'verified' && <><ShieldCheck className="w-5 h-5" /> Fabricantes Verificados & Auditados</>}
                       {activeView === 'favorites' && <><Heart className="w-5 h-5" /> Meus Produtos Favoritos</>}
                     </h1>
-                    <p className="text-xs text-emerald-100 mt-1">
+                    <p className="text-xs text-pink-100 mt-1">
                       {activeView === 'dropshipping' && 'Encomende a partir de 1 unidade com envio direto para os seus clientes em Moçambique.'}
                       {activeView === 'verified' && 'Fábricas inspecionadas com capacidade de produção comprovada e Garantia Comercial.'}
                       {activeView === 'favorites' && 'Produtos guardados para comparação de preços e solicitação de cotação.'}
@@ -654,7 +654,7 @@ export function App() {
                   </div>
                   <button
                     onClick={() => setActiveView('home')}
-                    className="px-4 py-2 rounded-full bg-white text-[#059669] font-bold text-xs hover:bg-emerald-50 cursor-pointer"
+                    className="px-4 py-2 rounded-full bg-white text-[#e6007a] font-bold text-xs hover:bg-pink-50 cursor-pointer"
                   >
                     Ver todos os produtos
                   </button>
@@ -667,15 +667,15 @@ export function App() {
               <div className="bg-white rounded-2xl border border-slate-200/80 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5 mr-1">
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#059669]" /> Filtros:
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#e6007a]" /> Filtros:
                   </span>
 
                   <button
                     onClick={() => setOnlyVerified(!onlyVerified)}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
                       onlyVerified
-                        ? 'bg-[#059669] text-white border-[#059669]'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#059669]'
+                        ? 'bg-[#e6007a] text-white border-[#e6007a]'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#e6007a]'
                     }`}
                   >
                     ✓ Fabricantes Verificados
@@ -685,8 +685,8 @@ export function App() {
                     onClick={() => setOnlyLowMoq(!onlyLowMoq)}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
                       onlyLowMoq
-                        ? 'bg-[#059669] text-white border-[#059669]'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#059669]'
+                        ? 'bg-[#e6007a] text-white border-[#e6007a]'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#e6007a]'
                     }`}
                   >
                     MOQ Baixo (1-2 un)
@@ -696,8 +696,8 @@ export function App() {
                     onClick={() => setOnlyReadyMz(!onlyReadyMz)}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
                       onlyReadyMz
-                        ? 'bg-[#059669] text-white border-[#059669]'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#059669]'
+                        ? 'bg-[#e6007a] text-white border-[#e6007a]'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#e6007a]'
                     }`}
                   >
                     Stock MZ / Envio Rápido
@@ -709,8 +709,8 @@ export function App() {
                     aria-label="Filtrar por região de origem"
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold border outline-none transition cursor-pointer ${
                       selectedRegion !== 'ALL'
-                        ? 'bg-[#059669] text-white border-[#059669]'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#059669]'
+                        ? 'bg-[#e6007a] text-white border-[#e6007a]'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#e6007a]'
                     }`}
                   >
                     <option value="ALL" className="bg-white text-slate-800">🌍 Todas as Regiões</option>
@@ -746,7 +746,7 @@ export function App() {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold text-slate-700 outline-none focus:border-[#059669]"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold text-slate-700 outline-none focus:border-[#e6007a]"
                   >
                     <option value="relevance">Ordenar: Relevância</option>
                     <option value="sold">Mais Vendidos</option>
@@ -761,7 +761,7 @@ export function App() {
             <section className="max-w-[1440px] mx-auto px-4 lg:px-6 pb-8">
               {filteredProducts.length === 0 ? (
                 <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center">
-                  <Sparkles className="w-10 h-10 text-[#059669] mx-auto mb-3" />
+                  <Sparkles className="w-10 h-10 text-[#e6007a] mx-auto mb-3" />
                   <h3 className="font-extrabold text-lg text-slate-900">
                     Nenhum produto corresponde exatamente à sua busca
                   </h3>
@@ -773,7 +773,7 @@ export function App() {
                       setRfqPrefill(searchQuery);
                       setRfqModalOpen(true);
                     }}
-                    className="px-6 py-2.5 rounded-full bg-[#059669] text-white font-bold text-xs hover:bg-[#047857] cursor-pointer"
+                    className="px-6 py-2.5 rounded-full bg-[#e6007a] text-white font-bold text-xs hover:bg-[#c40068] cursor-pointer"
                   >
                     Solicitar Cotação Personalizada (RFQ)
                   </button>
@@ -908,7 +908,7 @@ export function App() {
 
       {/* PWA Install App Prompt */}
       {showInstallBanner && installPrompt && (
-        <div className="fixed bottom-4 right-4 z-40 bg-white border border-emerald-200 shadow-2xl rounded-2xl p-4 max-w-xs flex items-center gap-3">
+        <div className="fixed bottom-4 right-4 z-40 bg-white border border-pink-200 shadow-2xl rounded-2xl p-4 max-w-xs flex items-center gap-3">
           <img
             src="/lfm-logo.svg"
             alt="LFM Solutions"
@@ -924,7 +924,7 @@ export function App() {
                 await installPrompt.prompt?.();
                 setShowInstallBanner(false);
               }}
-              className="px-3 py-1 rounded-full bg-[#059669] text-white text-[11px] font-bold cursor-pointer"
+              className="px-3 py-1 rounded-full bg-[#e6007a] text-white text-[11px] font-bold cursor-pointer"
             >
               Instalar
             </button>

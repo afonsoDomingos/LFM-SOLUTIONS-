@@ -23,7 +23,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <div
       onClick={() => onSelectProduct(product)}
-      className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden hover:shadow-lg hover:border-[#059669]/40 transition group cursor-pointer flex flex-col justify-between"
+      className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden hover:shadow-lg hover:border-[#e6007a]/40 transition group cursor-pointer flex flex-col justify-between"
     >
       <div>
         {/* Image Container */}
@@ -37,7 +37,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* Top-left Ready in MZ badge */}
           {product.readyToShipMz && (
-            <span className="absolute top-2.5 left-2.5 bg-[#059669] text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+            <span className="absolute top-2.5 left-2.5 bg-[#e6007a] text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
               Stock MZ / Envio Rápido
             </span>
           )}
@@ -65,7 +65,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               onVisualSearch(product);
             }}
             title="Buscar produtos similares (Solutions Lens)"
-            className="absolute bottom-2.5 left-2.5 w-8 h-8 rounded-full bg-white/95 hover:bg-[#059669] hover:text-white text-slate-700 flex items-center justify-center shadow-md transition cursor-pointer"
+            className="absolute bottom-2.5 left-2.5 w-8 h-8 rounded-full bg-white/95 hover:bg-[#e6007a] hover:text-white text-slate-700 flex items-center justify-center shadow-md transition cursor-pointer"
           >
             <ScanSearch className="w-4 h-4" />
           </button>
@@ -82,7 +82,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 </span>
               )}
               {product.hasEcoBadge && (
-                <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-1.5 py-0.5 rounded">
+                <span className="bg-pink-50 text-emerald-700 border border-pink-200 text-[10px] font-bold px-1.5 py-0.5 rounded">
                   ECO
                 </span>
               )}
@@ -95,13 +95,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           )}
 
           {/* Product Title */}
-          <h3 className="text-xs sm:text-[13px] font-medium text-slate-800 line-clamp-2 leading-snug min-h-[2.3rem] group-hover:text-[#059669] transition">
+          <h3 className="text-xs sm:text-[13px] font-medium text-slate-800 line-clamp-2 leading-snug min-h-[2.3rem] group-hover:text-[#e6007a] transition">
             {product.title}
           </h3>
 
           {/* Repurchase Rate (Matching Screenshot 4) */}
           <div className="flex items-center gap-1 text-[11px] text-slate-500 mt-1.5">
-            <Check className="w-3 h-3 text-[#059669]" />
+            <Check className="w-3 h-3 text-[#e6007a]" />
             <span>Taxa de recompra: {product.repurchaseRate}%</span>
           </div>
 
@@ -127,7 +127,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="px-3 pb-3 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
         <div className="flex items-center gap-1.5">
           {product.verified && (
-            <span className="inline-flex items-center gap-0.5 font-extrabold text-[#059669]">
+            <span className="inline-flex items-center gap-0.5 font-extrabold text-[#e6007a]">
               <ShieldCheck className="w-3.5 h-3.5" />
               Verified
             </span>

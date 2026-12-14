@@ -154,15 +154,15 @@ export const AboutView: React.FC<AboutViewProps> = ({
   return (
     <section className="max-w-[1440px] mx-auto px-4 lg:px-6 py-8 space-y-12">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#059669] rounded-3xl p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-lg">
+      <div className="bg-gradient-to-r from-[#1f1f1f] via-[#c40068] to-[#e6007a] rounded-3xl p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-lg">
         <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-200">
+          <span className="text-xs font-bold uppercase tracking-wider text-pink-200">
             Sobre Nós · LFM Solutions
           </span>
           <h1 className="text-2xl sm:text-4xl font-extrabold mt-1.5 leading-tight">
             Conectamos Moçambique aos melhores fornecedores da África do Sul
           </h1>
-          <p className="text-sm text-emerald-100 mt-3 leading-relaxed">
+          <p className="text-sm text-pink-100 mt-3 leading-relaxed">
             Cuidamos de todo o processo de importação: compra junto a fornecedores verificados na África do Sul, pagamento em Rands (ZAR) sem burocracia, transporte consolidado e desembaraço aduaneiro até à entrega em Moçambique.
           </p>
         </div>
@@ -170,7 +170,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
         <div className="flex flex-wrap gap-3 shrink-0">
           <button
             onClick={downloadChecklistPdf}
-            className="px-5 py-3 rounded-full bg-white text-[#059669] font-bold text-xs sm:text-sm flex items-center gap-2 hover:bg-emerald-50 transition shadow cursor-pointer"
+            className="px-5 py-3 rounded-full bg-white text-[#e6007a] font-bold text-xs sm:text-sm flex items-center gap-2 hover:bg-pink-50 transition shadow cursor-pointer"
           >
             <Download className="w-4 h-4" /> Baixar checklist em PDF
           </button>
@@ -185,7 +185,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
 
       {/* Quem somos */}
       <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#059669]">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#e6007a]">
           Quem somos
         </span>
         <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
@@ -207,7 +207,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
       {/* Os nossos princípios: Missão, Visão, Valores */}
       <div>
         <div className="mb-5">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#059669]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#e6007a]">
             Os nossos princípios
           </span>
           <h2 className="text-2xl font-extrabold text-slate-900 mt-1">
@@ -217,7 +217,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-pink-50 text-[#e6007a] flex items-center justify-center">
               <Target className="w-5 h-5" />
             </div>
             <h3 className="font-extrabold text-lg text-slate-900">Missão</h3>
@@ -227,7 +227,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
           </div>
 
           <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-pink-50 text-[#e6007a] flex items-center justify-center">
               <Eye className="w-5 h-5" />
             </div>
             <h3 className="font-extrabold text-lg text-slate-900">Visão</h3>
@@ -237,7 +237,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
           </div>
 
           <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-pink-50 text-[#e6007a] flex items-center justify-center">
               <HeartHandshake className="w-5 h-5" />
             </div>
             <h3 className="font-extrabold text-lg text-slate-900">Valores</h3>
@@ -251,7 +251,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
       {/* 6 Principais Serviços */}
       <div>
         <div className="mb-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#059669]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#e6007a]">
             Nossos Serviços
           </span>
           <h2 className="text-2xl font-extrabold text-slate-900 mt-1">
@@ -271,7 +271,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                   alt={svc.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-[#10b981] flex items-center justify-center shadow-md">
+                <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-[#ff1f8f] flex items-center justify-center shadow-md">
                   {svc.icon}
                 </div>
               </div>
@@ -284,7 +284,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                   <ul className="space-y-2 text-sm text-slate-600">
                     {svc.bullets.map((b) => (
                       <li key={b} className="flex items-center gap-2.5">
-                        <Check className="w-4 h-4 text-[#10b981] shrink-0" />
+                        <Check className="w-4 h-4 text-[#ff1f8f] shrink-0" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -293,7 +293,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
 
                 <button
                   onClick={svc.action === 'logistics' ? onOpenLogistics : onOpenRfq}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#10b981] hover:text-[#059669] cursor-pointer w-fit"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#ff1f8f] hover:text-[#e6007a] cursor-pointer w-fit"
                 >
                   Ver detalhes <ArrowRight className="w-4 h-4" />
                 </button>
@@ -315,7 +315,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
               href="https://wa.me/258846127536"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#059669] font-bold hover:underline"
+              className="text-[#e6007a] font-bold hover:underline"
             >
               +258 84 612 7536
             </a>.
@@ -323,7 +323,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
           <div className="pt-2">
             <button
               onClick={downloadChecklistPdf}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#10b981] hover:bg-[#10b981] text-white font-bold text-sm shadow-md transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#ff1f8f] hover:bg-[#ff1f8f] text-white font-bold text-sm shadow-md transition cursor-pointer"
             >
               <Download className="w-4 h-4" /> Baixar checklist em PDF
             </button>
@@ -334,7 +334,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#10b981] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-pink-50 text-[#ff1f8f] flex items-center justify-center">
                 <User className="w-5 h-5" />
               </div>
               <div>
@@ -351,7 +351,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                 'Descrição detalhada da mercadoria',
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#10b981] shrink-0" />
+                  <Check className="w-4 h-4 text-[#ff1f8f] shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -360,7 +360,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
 
           <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#10b981] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-pink-50 text-[#ff1f8f] flex items-center justify-center">
                 <Building2 className="w-5 h-5" />
               </div>
               <div>
@@ -378,7 +378,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                 'Licença de importação (quando aplicável)',
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#10b981] shrink-0" />
+                  <Check className="w-4 h-4 text-[#ff1f8f] shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -400,7 +400,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
               'Prazo desejado',
             ].map((info) => (
               <div key={info} className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#10b981] shrink-0" />
+                <Check className="w-4 h-4 text-[#ff1f8f] shrink-0" />
                 <span>{info}</span>
               </div>
             ))}
@@ -408,8 +408,8 @@ export const AboutView: React.FC<AboutViewProps> = ({
         </div>
 
         {/* Nota de Apoio */}
-        <div className="rounded-2xl bg-emerald-50/70 border border-emerald-100 p-4 flex items-center gap-3 text-xs sm:text-sm text-slate-700">
-          <FileText className="w-5 h-5 text-[#10b981] shrink-0" />
+        <div className="rounded-2xl bg-pink-50/70 border border-pink-100 p-4 flex items-center gap-3 text-xs sm:text-sm text-slate-700">
+          <FileText className="w-5 h-5 text-[#ff1f8f] shrink-0" />
           <span>
             <strong>Não tem todos os documentos?</strong> Sem problema — a nossa equipa orienta-o passo a passo no processo, incluindo NUIT e licenças quando necessário.
           </span>
@@ -422,22 +422,22 @@ export const AboutView: React.FC<AboutViewProps> = ({
               href="https://wa.me/258846127536"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 font-bold text-[#059669] hover:underline"
+              className="flex items-center gap-1.5 font-bold text-[#e6007a] hover:underline"
             >
               <PhoneCall className="w-4 h-4" /> WhatsApp +258 84 612 7536
             </a>
-            <a href="tel:+258846127536" className="flex items-center gap-1.5 font-semibold hover:text-[#059669]">
+            <a href="tel:+258846127536" className="flex items-center gap-1.5 font-semibold hover:text-[#e6007a]">
               <PhoneCall className="w-4 h-4" /> Tel +258 84 612 7536
             </a>
             <a
               href="mailto:contato@lfmsolutions.co.mz"
-              className="font-bold text-[#059669] hover:underline"
+              className="font-bold text-[#e6007a] hover:underline"
             >
               contato@lfmsolutions.co.mz
             </a>
           </div>
           <div className="flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-[#059669]" />
+            <MapPin className="w-4 h-4 text-[#e6007a]" />
             <span>Maputo, Moçambique</span>
           </div>
         </div>
@@ -446,7 +446,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
       {/* Perguntas Frequentes (FAQ) */}
       <div className="max-w-4xl mx-auto space-y-4">
         <div className="text-center mb-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#059669]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#e6007a]">
             Dúvidas Frequentes
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
@@ -470,7 +470,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                     {item.q}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#059669] shrink-0 transition-transform ${
+                    className={`w-4 h-4 text-[#e6007a] shrink-0 transition-transform ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />

@@ -20,14 +20,14 @@ export const Footer: React.FC<FooterProps> = ({
       <div className="max-w-[1440px] mx-auto px-4 lg:px-6 py-10">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 text-xs text-slate-600">
           <div className="col-span-2 md:col-span-1 space-y-3">
-            <div className="text-base font-extrabold text-[#059669]">
-              LFM <span className="text-[#064e3b]">Solutions</span>
+            <div className="text-base font-extrabold text-[#e6007a]">
+              LFM <span className="text-[#1f1f1f]">Solutions</span>
             </div>
             <p className="leading-relaxed text-slate-500">
               LFM Solutions — Plataforma especializada em importação de produtos da África do Sul para Moçambique, consolidação de cargas e entregas em todo o país.
             </p>
             <div className="flex items-start gap-1.5 text-slate-700 font-semibold leading-snug">
-              <MapPin className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-[#e6007a] shrink-0 mt-0.5" />
               <span>Maputo, Moçambique</span>
             </div>
             <div className="space-y-1">
@@ -35,19 +35,19 @@ export const Footer: React.FC<FooterProps> = ({
                 href="https://wa.me/258846127536"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-slate-700 hover:text-[#059669] font-semibold"
+                className="flex items-center gap-1.5 text-slate-700 hover:text-[#e6007a] font-semibold"
               >
-                <PhoneCall className="w-4 h-4 text-[#059669]" /> +258 84 612 7536 (WhatsApp)
+                <PhoneCall className="w-4 h-4 text-[#e6007a]" /> +258 84 612 7536 (WhatsApp)
               </a>
               <a
                 href="tel:+258846127536"
-                className="flex items-center gap-1.5 text-slate-700 hover:text-[#059669] font-semibold"
+                className="flex items-center gap-1.5 text-slate-700 hover:text-[#e6007a] font-semibold"
               >
-                <PhoneCall className="w-4 h-4 text-[#059669]" /> +258 84 612 7536
+                <PhoneCall className="w-4 h-4 text-[#e6007a]" /> +258 84 612 7536
               </a>
               <a
                 href="mailto:contato@lfmsolutions.co.mz"
-                className="block text-[#059669] hover:underline font-semibold pt-0.5"
+                className="block text-[#e6007a] hover:underline font-semibold pt-0.5"
               >
                 contato@lfmsolutions.co.mz
               </a>
@@ -57,18 +57,18 @@ export const Footer: React.FC<FooterProps> = ({
           <div>
             <h4 className="font-bold text-slate-900 mb-3 text-sm">Obter Suporte</h4>
             <ul className="space-y-2">
-              <li><button onClick={onOpenRfq} className="hover:text-[#059669] cursor-pointer">Central de Ajuda</button></li>
-              <li><button onClick={onOpenRfq} className="hover:text-[#059669] cursor-pointer">Chat ao Vivo 24/7</button></li>
-              <li><button onClick={onOpenLogistics} className="hover:text-[#059669] cursor-pointer">Estado do Contentor</button></li>
-              <li><button onClick={onOpenRfq} className="hover:text-[#059669] cursor-pointer">Política de Reembolso</button></li>
-              <li><button onClick={() => setShowPrivacy(true)} className="hover:text-[#059669] cursor-pointer">Privacidade & Termos</button></li>
+              <li><button onClick={onOpenRfq} className="hover:text-[#e6007a] cursor-pointer">Central de Ajuda</button></li>
+              <li><button onClick={onOpenRfq} className="hover:text-[#e6007a] cursor-pointer">Chat ao Vivo 24/7</button></li>
+              <li><button onClick={onOpenLogistics} className="hover:text-[#e6007a] cursor-pointer">Estado do Contentor</button></li>
+              <li><button onClick={onOpenRfq} className="hover:text-[#e6007a] cursor-pointer">Política de Reembolso</button></li>
+              <li><button onClick={() => setShowPrivacy(true)} className="hover:text-[#e6007a] cursor-pointer">Privacidade & Termos</button></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-bold text-slate-900 mb-3 text-sm">Pagamentos & Proteção</h4>
             <ul className="space-y-2">
-              <li className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-[#059669]" /> Garantia Comercial</li>
+              <li className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-[#e6007a]" /> Garantia Comercial</li>
               <li>M-Pesa & e-Mola Empresarial</li>
               <li>Millennium BIM / BCI / Standard Bank</li>
               <li>Inspeção de Qualidade na Origem</li>
@@ -78,19 +78,19 @@ export const Footer: React.FC<FooterProps> = ({
           <div>
             <h4 className="font-bold text-slate-900 mb-3 text-sm">Logística Moçambique</h4>
             <ul className="space-y-2">
-              <li><button onClick={onOpenLogistics} className="hover:text-[#059669] cursor-pointer flex items-center gap-1"><Ship className="w-3.5 h-3.5 text-[#059669]" /> Porto de Maputo</button></li>
-              <li><button onClick={onOpenLogistics} className="hover:text-[#059669] cursor-pointer">Porto da Beira</button></li>
-              <li><button onClick={onOpenLogistics} className="hover:text-[#059669] cursor-pointer">Porto de Nacala</button></li>
-              <li><button onClick={onOpenLogistics} className="hover:text-[#059669] cursor-pointer">Frete Aéreo Express</button></li>
+              <li><button onClick={onOpenLogistics} className="hover:text-[#e6007a] cursor-pointer flex items-center gap-1"><Ship className="w-3.5 h-3.5 text-[#e6007a]" /> Porto de Maputo</button></li>
+              <li><button onClick={onOpenLogistics} className="hover:text-[#e6007a] cursor-pointer">Porto da Beira</button></li>
+              <li><button onClick={onOpenLogistics} className="hover:text-[#e6007a] cursor-pointer">Porto de Nacala</button></li>
+              <li><button onClick={onOpenLogistics} className="hover:text-[#e6007a] cursor-pointer">Frete Aéreo Express</button></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-bold text-slate-900 mb-3 text-sm">Venda Connosco</h4>
             <ul className="space-y-2">
-              <li><button onClick={onOpenSell} className="hover:text-[#059669] cursor-pointer">Tornar-se Fornecedor</button></li>
-              <li><button onClick={onOpenRfq} className="hover:text-[#059669] cursor-pointer">Responder a RFQs</button></li>
-              <li><button onClick={onOpenSell} className="hover:text-[#059669] cursor-pointer">Programa Dropshipping MZ</button></li>
+              <li><button onClick={onOpenSell} className="hover:text-[#e6007a] cursor-pointer">Tornar-se Fornecedor</button></li>
+              <li><button onClick={onOpenRfq} className="hover:text-[#e6007a] cursor-pointer">Responder a RFQs</button></li>
+              <li><button onClick={onOpenSell} className="hover:text-[#e6007a] cursor-pointer">Programa Dropshipping MZ</button></li>
             </ul>
 
             {/* App Store & Google Play Badges */}
@@ -140,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({
               href="https://www.wehosthere.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-slate-600 hover:text-[#059669] font-semibold transition"
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-[#e6007a] font-semibold transition"
             >
               <span>Powered by WeHosThere</span>
               <img
@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({
             <span className="px-2.5 py-1 rounded bg-slate-100">M-Pesa</span>
             <span className="px-2.5 py-1 rounded bg-slate-100">e-Mola</span>
             <span className="px-2.5 py-1 rounded bg-slate-100">Millennium BIM</span>
-            <span className="px-2.5 py-1 rounded bg-emerald-50 text-[#059669]">Trade Assurance</span>
+            <span className="px-2.5 py-1 rounded bg-pink-50 text-[#e6007a]">Trade Assurance</span>
           </div>
         </div>
       </div>
@@ -180,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
             <button
               onClick={() => setShowAppModal(null)}
-              className="w-full py-2.5 rounded-full bg-[#059669] text-white font-bold text-xs cursor-pointer"
+              className="w-full py-2.5 rounded-full bg-[#e6007a] text-white font-bold text-xs cursor-pointer"
             >
               Entendi
             </button>

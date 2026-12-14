@@ -6,8 +6,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#064e3b",
-  "theme_color": "#059669",
+  "background_color": "#1f1f1f",
+  "theme_color": "#e6007a",
   "icons": [
     {
       "src": "/lfm-logo.svg",

@@ -28,10 +28,10 @@ interface CartDrawerProps {
 }
 
 const PAYMENT_METHODS = [
-  { id: 'card', name: 'Cartão Visa / Mastercard (Stripe)', desc: 'Pagamento online seguro via Stripe Checkout', icon: <CreditCard className="w-4 h-4 text-[#059669]" /> },
+  { id: 'card', name: 'Cartão Visa / Mastercard (Stripe)', desc: 'Pagamento online seguro via Stripe Checkout', icon: <CreditCard className="w-4 h-4 text-[#e6007a]" /> },
   { id: 'mpesa', name: 'M-Pesa (Vodacom MZ)', desc: 'Pagamento instantâneo via USSD / App', icon: <Smartphone className="w-4 h-4 text-rose-600" /> },
   { id: 'emola', name: 'e-Mola (Movitel MZ)', desc: 'Transferência móvel sem taxas extras', icon: <Smartphone className="w-4 h-4 text-amber-600" /> },
-  { id: 'bim', name: 'Transferência Millennium BIM / BCI', desc: 'NIB Corporativo LFM Solutions', icon: <Building className="w-4 h-4 text-[#059669]" /> },
+  { id: 'bim', name: 'Transferência Millennium BIM / BCI', desc: 'NIB Corporativo LFM Solutions', icon: <Building className="w-4 h-4 text-[#e6007a]" /> },
 ];
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({
@@ -187,7 +187,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-6 space-y-5">
           {orderPlaced ? (
             <div className="py-16 text-center space-y-3">
-              <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-full bg-pink-50 text-emerald-600 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h3 className="text-xl font-extrabold text-slate-900">Pedido Confirmado!</h3>
@@ -226,7 +226,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         <div className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2">
                           <span>{item.variant}</span>
                           <span>·</span>
-                          <span className="inline-flex items-center gap-1 text-[#059669] font-semibold">
+                          <span className="inline-flex items-center gap-1 text-[#e6007a] font-semibold">
                             {item.shippingMethod === 'sea' && <Ship className="w-3 h-3" />}
                             {item.shippingMethod === 'air' && <Plane className="w-3 h-3" />}
                             {item.shippingMethod === 'local' && <Truck className="w-3 h-3" />}
@@ -264,7 +264,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-extrabold text-[#059669]">
+                            <span className="text-xs font-extrabold text-[#e6007a]">
                               {formatPrice(tier.priceMzn * item.quantity, currency)}
                             </span>
                             <button
@@ -293,7 +293,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       onClick={() => setSelectedPayment(pm.id)}
                       className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition ${
                         selectedPayment === pm.id
-                          ? 'border-[#059669] bg-emerald-50/60'
+                          ? 'border-[#e6007a] bg-pink-50/60'
                           : 'border-slate-200 hover:border-slate-300'
                       }`}
                     >
@@ -302,7 +302,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         name="payment"
                         checked={selectedPayment === pm.id}
                         onChange={() => setSelectedPayment(pm.id)}
-                        className="accent-[#059669]"
+                        className="accent-[#e6007a]"
                       />
                       <div className="p-2 rounded-lg bg-white border border-slate-100">{pm.icon}</div>
                       <div>
@@ -322,7 +322,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       type="text"
                       value={phoneInput}
                       onChange={(e) => setPhoneInput(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:border-[#059669] outline-none"
+                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:border-[#e6007a] outline-none"
                     />
                   </div>
                 )}
@@ -345,7 +345,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
               <div className="flex justify-between text-sm font-extrabold text-slate-900 pt-2 border-t border-slate-200">
                 <span>Total a Pagar</span>
-                <span className="text-[#059669]">{formatPrice(totalMzn, currency)}</span>
+                <span className="text-[#e6007a]">{formatPrice(totalMzn, currency)}</span>
               </div>
             </div>
 
@@ -358,7 +358,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <button
               onClick={handleCheckout}
               disabled={stripeLoading}
-              className="w-full py-3 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer disabled:opacity-60"
+              className="w-full py-3 rounded-full bg-[#e6007a] hover:bg-[#c40068] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer disabled:opacity-60"
             >
               <ShieldCheck className="w-4 h-4" />
               {stripeLoading

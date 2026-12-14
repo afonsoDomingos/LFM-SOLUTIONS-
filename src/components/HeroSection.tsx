@@ -53,11 +53,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Left Category Sidebar (Matching Screenshot 1) */}
         <aside className="lg:col-span-3 bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm">
           <div className="flex items-center justify-between px-2.5 py-1.5 mb-1">
-            <span className="text-sm font-bold text-[#064e3b]">Categorias para você</span>
+            <span className="text-sm font-bold text-[#1f1f1f]">Categorias para você</span>
             {selectedCategory && (
               <button
                 onClick={() => onSelectCategory(null)}
-                className="text-xs text-[#059669] hover:underline cursor-pointer"
+                className="text-xs text-[#e6007a] hover:underline cursor-pointer"
               >
                 Ver todas
               </button>
@@ -72,12 +72,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     onClick={() => onSelectCategory(active ? null : cat.id)}
                     className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer ${
                       active
-                        ? 'bg-[#059669] text-white font-semibold'
-                        : 'text-slate-700 hover:bg-emerald-50 hover:text-[#059669]'
+                        ? 'bg-[#e6007a] text-white font-semibold'
+                        : 'text-slate-700 hover:bg-pink-50 hover:text-[#e6007a]'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 truncate">
-                      <span className={active ? 'text-white' : 'text-[#059669]'}>
+                      <span className={active ? 'text-white' : 'text-[#e6007a]'}>
                         {iconMap[cat.iconName]}
                       </span>
                       <span className="truncate">{cat.name}</span>
@@ -94,16 +94,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div
             onClick={() => onQuickSearch('Painéis Solares')}
-            className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col justify-between hover:shadow-md hover:border-[#059669]/40 transition cursor-pointer group"
+            className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col justify-between hover:shadow-md hover:border-[#e6007a]/40 transition cursor-pointer group"
           >
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#059669]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#e6007a]">
                 Mais buscados
               </span>
               <h3 className="font-bold text-base text-slate-900 mt-0.5">Energia Solar 5kVA</h3>
               <p className="text-xs text-slate-500 mt-0.5">Inversores & Baterias</p>
             </div>
-            <div className="mt-4 h-36 rounded-xl overflow-hidden bg-emerald-50">
+            <div className="mt-4 h-36 rounded-xl overflow-hidden bg-pink-50">
               <img
                 src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=400&q=80"
                 alt="Energia Solar"
@@ -114,16 +114,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           <div
             onClick={() => onQuickSearch('Drone')}
-            className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col justify-between hover:shadow-md hover:border-[#059669]/40 transition cursor-pointer group"
+            className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col justify-between hover:shadow-md hover:border-[#e6007a]/40 transition cursor-pointer group"
           >
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#059669]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#e6007a]">
                 Mais buscados
               </span>
               <h3 className="font-bold text-base text-slate-900 mt-0.5">Drones & Tech</h3>
               <p className="text-xs text-slate-500 mt-0.5">Câmaras 4K & Acessórios</p>
             </div>
-            <div className="mt-4 h-36 rounded-xl overflow-hidden bg-emerald-50">
+            <div className="mt-4 h-36 rounded-xl overflow-hidden bg-pink-50">
               <img
                 src="https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?auto=format&fit=crop&w=400&q=80"
                 alt="Drones"
@@ -134,16 +134,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           <div
             onClick={() => onQuickSearch('Portátil')}
-            className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col justify-between hover:shadow-md hover:border-[#059669]/40 transition cursor-pointer group"
+            className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col justify-between hover:shadow-md hover:border-[#e6007a]/40 transition cursor-pointer group"
           >
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#059669]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#e6007a]">
                 Mais buscados
               </span>
               <h3 className="font-bold text-base text-slate-900 mt-0.5">Portáteis & Gráfica</h3>
               <p className="text-xs text-slate-500 mt-0.5">L8050 & Laptops PT</p>
             </div>
-            <div className="mt-4 h-36 rounded-xl overflow-hidden bg-emerald-50">
+            <div className="mt-4 h-36 rounded-xl overflow-hidden bg-pink-50">
               <img
                 src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=400&q=80"
                 alt="Portáteis"
@@ -154,23 +154,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* Right Promo Banner (LFM Solutions Logistics MZ) */}
-        <div className="lg:col-span-3 bg-gradient-to-br from-[#064e3b] via-[#047857] to-[#0066ff] rounded-2xl p-5 text-white flex flex-col justify-between shadow-md relative overflow-hidden">
+        <div className="lg:col-span-3 bg-gradient-to-br from-[#1f1f1f] via-[#c40068] to-[#0066ff] rounded-2xl p-5 text-white flex flex-col justify-between shadow-md relative overflow-hidden">
           <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 blur-xl" />
           <div>
-            <span className="inline-flex items-center gap-1.5 bg-white/15 text-emerald-100 text-[11px] font-semibold px-2.5 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1.5 bg-white/15 text-pink-100 text-[11px] font-semibold px-2.5 py-1 rounded-full">
               <Ship className="w-3.5 h-3.5" /> Rota Direta {selectedLocation.port}
             </span>
             <h2 className="text-lg font-extrabold mt-3 leading-snug">
               Importação Segura & Desembaraço Aduaneiro em Moçambique
             </h2>
-            <p className="text-xs text-emerald-100/90 mt-2 leading-relaxed">
+            <p className="text-xs text-pink-100/90 mt-2 leading-relaxed">
               Compre em Meticais (MTn) via M-Pesa, e-Mola ou Transferência Bancária. Nós cuidamos do frete e da alfândega.
             </p>
           </div>
           <div className="mt-4 space-y-2">
             <button
               onClick={onOpenLogisticsCalc}
-              className="w-full py-2.5 px-4 rounded-full bg-white text-[#059669] font-bold text-xs hover:bg-emerald-50 transition cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-full bg-white text-[#e6007a] font-bold text-xs hover:bg-pink-50 transition cursor-pointer"
             >
               Calcular Frete para {selectedLocation.city}
             </button>
@@ -187,7 +187,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Trust & Mozambique Services Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-3.5">
         <div className="bg-white rounded-xl border border-slate-200/70 px-4 py-3 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-pink-50 text-[#e6007a] flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
@@ -197,7 +197,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         <div className="bg-white rounded-xl border border-slate-200/70 px-4 py-3 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-pink-50 text-[#e6007a] flex items-center justify-center shrink-0">
             <CreditCard className="w-5 h-5" />
           </div>
           <div>
@@ -207,7 +207,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         <div className="bg-white rounded-xl border border-slate-200/70 px-4 py-3 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-pink-50 text-[#e6007a] flex items-center justify-center shrink-0">
             <Ship className="w-5 h-5" />
           </div>
           <div>
@@ -217,7 +217,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         <div className="bg-white rounded-xl border border-slate-200/70 px-4 py-3 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-pink-50 text-[#e6007a] flex items-center justify-center shrink-0">
             <FileCheck2 className="w-5 h-5" />
           </div>
           <div>
