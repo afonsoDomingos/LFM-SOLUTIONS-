@@ -19,6 +19,7 @@ import {
   Pencil,
   Users,
   X,
+  Upload,
 } from 'lucide-react';
 import {
   CurrencyCode,
@@ -27,7 +28,8 @@ import {
   Product,
   RfqRequest,
 } from '../types';
-import { formatPrice } from '../data/catalog';
+import { CATEGORIES, formatPrice } from '../data/catalog';
+import { apiUrl } from '../lib/api';
 
 export interface AdminUser {
   _id: string;
@@ -115,8 +117,69 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   });
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [editTitle, setEditTitle] = useState('');
+  const [editCategory, setEditCategory] = useState('eletronicos');
+  const [editSubCategory, setEditSubCategory] = useState('');
+  const [editImage, setEditImage] = useState('');
   const [editPrice, setEditPrice] = useState(0);
+  const [editMaxPrice, setEditMaxPrice] = useState(0);
   const [editMoq, setEditMoq] = useState(1);
+  const [editMoqUnit, setEditMoqUnit] = useState('Unidade');
+  const [editSupplier, setEditSupplier] = useState('');
+  const [editOriginCountry, setEditOriginCountry] = useState<Product['originCountry']>('ZA');
+  const [editOriginCity, setEditOriginCity] = useState('');
+  const [editWeightKg, setEditWeightKg] = useState(1);
+  const [editCbm, setEditCbm] = useState(0.02);
+  const [editVariants, setEditVariants] = useState('');
+  const [editTags, setEditTags] = useState('');
+  const [editVerified, setEditVerified] = useState(true);
+  const [editIsSale, setEditIsSale] = useState(false);
+  const [editHasCe, setEditHasCe] = useState(false);
+  const [editHasEco, setEditHasEco] = useState(false);
+  const [editReadyMz, setEditReadyMz] = useState(false);
+  const [editUploading, setEditUploading] = useState(false);
+  const [editSaveMsg, setEditSaveMsg] = useState('');
+
+  const openEditProduct = (p: Product) => {
+    setEditingProduct(p);
+    setEditTitle(p.title);
+    setEditCategory(p.category || 'eletronicos');
+    setEditSubCategory(p.subCategory || '');
+    setEditImage(p.image || '');
+    setEditPrice(p.minPriceMzn || 0);
+    setEditMaxPrice(p.maxPriceMzn || p.minPriceMzn || 0);
+    setEditMoq(p.moq || 1);
+    setEditMoqUnit(p.moqUnit || 'Unidade');
+    setEditSupplier(p.supplierName || 'LFM Solutions');
+    setEditOriginCountry(p.originCountry || 'ZA');
+    setEditOriginCity(p.originCity || 'Joanesburgo');
+    setEditWeightKg(p.weightKg ?? 1);
+    setEditCbm(p.cbmPerUnit ?? 0.02);
+    setEditVariants((p.variants || []).join(', '));
+    setEditTags((p.tags || []).join(', '));
+    setEditVerified(Boolean(p.verified));
+    setEditIsSale(Boolean(p.isSale));
+    setEditHasCe(Boolean(p.hasCeBadge));
+    setEditHasEco(Boolean(p.hasEcoBadge));
+    setEditReadyMz(Boolean(p.readyToShipMz));
+    setEditSaveMsg('');
+  };
+
+  const handleEditImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setEditUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append('image', file);
+      const res = await fetch(apiUrl('/api/upload'), { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.url) setEditImage(data.url);
+    } catch {
+      // keep existing image URL on upload error
+    } finally {
+      setEditUploading(false);
+    }
+  };
 
   const [newUserName, setNewUserName] = useState('');
   const [newUserEmail, setNewUserEmail] = useState('');
@@ -621,10 +684,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        setEditingProduct(p);
-                        setEditTitle(p.title);
-                        setEditPrice(p.minPriceMzn);
-                        setEditMoq(p.moq);
+                        openEditProduct(p);
                       }}
                       title="Editar produto"
                       className="p-2 rounded-xl text-slate-400 hover:text-[#e6007a] hover:bg-pink-50 cursor-pointer"
@@ -634,7 +694,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        onDeleteProduct(p.id);
+                        if (window.confirm(`Remover "${p.title}" do catálogo?`)) {
+                          onDeleteProduct(p.id);
+                        }
                       }}
                       title="Remover produto"
                       className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
@@ -730,12 +792,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       )}
 
-      {/* Modal Editar Produto */}
+      {/* Modal Editar Produto Completo */}
       {editingProduct && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h3 className="font-extrabold text-base text-slate-900">Editar Produto</h3>
+              <div>
+                <h3 className="font-extrabold text-base text-slate-900">Editar Produto (Completo)</h3>
+                <p className="text-[11px] text-slate-500">ID: {editingProduct.id}</p>
+              </div>
               <button
                 onClick={() => setEditingProduct(null)}
                 className="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"
@@ -743,23 +808,89 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <X className="w-4 h-4" />
               </button>
             </div>
+
             <div className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Título</label>
+                <label className="font-bold text-slate-700 block mb-1">Título do Produto</label>
                 <input
                   value={editTitle}
                   onChange={(e) => setEditTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Preço Mínimo (MTn)</label>
+                  <label className="font-bold text-slate-700 block mb-1">Categoria</label>
+                  <select
+                    value={editCategory}
+                    onChange={(e) => setEditCategory(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-[#e6007a]"
+                  >
+                    {CATEGORIES.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Subcategoria</label>
+                  <input
+                    value={editSubCategory}
+                    onChange={(e) => setEditSubCategory(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
+                  />
+                </div>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <label className="font-bold text-slate-700 block">Imagem Principal</label>
+                <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                  {editImage && (
+                    <img
+                      src={editImage}
+                      alt="Preview"
+                      className="w-16 h-16 rounded-xl object-cover border border-slate-200 bg-white shrink-0"
+                    />
+                  )}
+                  <div className="flex-1 w-full space-y-2">
+                    <input
+                      value={editImage}
+                      onChange={(e) => setEditImage(e.target.value)}
+                      placeholder="URL da imagem (https://...)"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white outline-none focus:border-[#e6007a]"
+                    />
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-dashed border-[#e6007a]/50 bg-pink-50/50 text-[#e6007a] font-bold text-[11px] cursor-pointer hover:bg-pink-50">
+                      <Upload className="w-3.5 h-3.5" />
+                      {editUploading ? 'A enviar imagem...' : 'Carregar nova foto (Cloudinary)'}
+                      <input type="file" accept="image/*" onChange={handleEditImageUpload} className="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Preço Mín. (MTn)</label>
                   <input
                     type="number"
+                    min="0"
+                    step="0.01"
                     value={editPrice}
                     onChange={(e) => setEditPrice(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Preço Máx. (MTn)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={editMaxPrice}
+                    onChange={(e) => setEditMaxPrice(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
                   />
                 </div>
                 <div>
@@ -769,23 +900,185 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     min="1"
                     value={editMoq}
                     onChange={(e) => setEditMoq(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Unidade</label>
+                  <input
+                    value={editMoqUnit}
+                    onChange={(e) => setEditMoqUnit(e.target.value)}
+                    placeholder="Unidade"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
                   />
                 </div>
               </div>
-              <button
-                onClick={() => {
-                  onUpdateProduct(editingProduct.id, {
-                    title: editTitle,
-                    minPriceMzn: editPrice,
-                    moq: editMoq,
-                  });
-                  setEditingProduct(null);
-                }}
-                className="w-full py-2.5 rounded-full bg-[#e6007a] hover:bg-[#c40068] text-white font-bold text-sm cursor-pointer"
-              >
-                Guardar Alterações no MongoDB
-              </button>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Fornecedor</label>
+                  <input
+                    value={editSupplier}
+                    onChange={(e) => setEditSupplier(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">País de Origem</label>
+                  <select
+                    value={editOriginCountry}
+                    onChange={(e) => setEditOriginCountry(e.target.value as Product['originCountry'])}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-[#e6007a]"
+                  >
+                    <option value="ZA">ZA — África do Sul</option>
+                    <option value="MZ">MZ — Moçambique</option>
+                    <option value="PT">PT — Portugal</option>
+                    <option value="CN">CN — China</option>
+                    <option value="AE">AE — Dubai (EAU)</option>
+                    <option value="TR">TR — Turquia</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Cidade de Origem</label>
+                  <input
+                    value={editOriginCity}
+                    onChange={(e) => setEditOriginCity(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Peso (kg)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    value={editWeightKg}
+                    onChange={(e) => setEditWeightKg(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Volume (CBM)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.001"
+                    value={editCbm}
+                    onChange={(e) => setEditCbm(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="font-bold text-slate-700 block mb-1">
+                  Variantes <span className="font-normal text-slate-400">(separadas por vírgula)</span>
+                </label>
+                <input
+                  value={editVariants}
+                  onChange={(e) => setEditVariants(e.target.value)}
+                  placeholder="Preta, Branca, Com Acessórios"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-slate-700 block mb-1">
+                  Tags de Pesquisa <span className="font-normal text-slate-400">(separadas por vírgula)</span>
+                </label>
+                <input
+                  value={editTags}
+                  onChange={(e) => setEditTags(e.target.value)}
+                  placeholder="escritorio, impressora, laser"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#e6007a]"
+                />
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-1">
+                {[
+                  { label: 'Verificado', checked: editVerified, set: setEditVerified },
+                  { label: 'Em Promoção (SALE)', checked: editIsSale, set: setEditIsSale },
+                  { label: 'Selo CE', checked: editHasCe, set: setEditHasCe },
+                  { label: 'Eco / Sustentável', checked: editHasEco, set: setEditHasEco },
+                  { label: 'Stock MZ / Envio Rápido', checked: editReadyMz, set: setEditReadyMz },
+                ].map((flag) => (
+                  <label key={flag.label} className="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={flag.checked}
+                      onChange={(e) => flag.set(e.target.checked)}
+                      className="accent-[#e6007a]"
+                    />
+                    {flag.label}
+                  </label>
+                ))}
+              </div>
+
+              {editSaveMsg && (
+                <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 font-bold text-xs">
+                  {editSaveMsg}
+                </div>
+              )}
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  onClick={() => setEditingProduct(null)}
+                  className="px-4 py-2.5 rounded-full border border-slate-200 text-slate-700 font-bold text-xs cursor-pointer hover:bg-slate-50"
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={() => {
+                    const cleanVariants = editVariants
+                      .split(',')
+                      .map((v) => v.trim())
+                      .filter(Boolean);
+                    const cleanTags = editTags
+                      .split(',')
+                      .map((t) => t.trim())
+                      .filter(Boolean);
+                    const finalMax = Math.max(editPrice, editMaxPrice || editPrice);
+                    onUpdateProduct(editingProduct.id, {
+                      title: editTitle,
+                      category: editCategory,
+                      subCategory: editSubCategory,
+                      image: editImage,
+                      gallery: editImage ? [editImage, ...(editingProduct.gallery || []).filter((g) => g !== editImage)] : editingProduct.gallery,
+                      minPriceMzn: editPrice,
+                      maxPriceMzn: finalMax,
+                      priceTiers: [
+                        { minQty: 1, maxQty: 4, priceMzn: finalMax },
+                        { minQty: 5, maxQty: null, priceMzn: editPrice },
+                      ],
+                      moq: editMoq,
+                      moqUnit: editMoqUnit,
+                      supplierName: editSupplier,
+                      originCountry: editOriginCountry,
+                      originCity: editOriginCity,
+                      weightKg: editWeightKg,
+                      cbmPerUnit: editCbm,
+                      variants: cleanVariants.length > 0 ? cleanVariants : ['Padrão'],
+                      tags: cleanTags,
+                      verified: editVerified,
+                      isSale: editIsSale,
+                      hasCeBadge: editHasCe,
+                      hasEcoBadge: editHasEco,
+                      readyToShipMz: editReadyMz,
+                    });
+                    setEditSaveMsg('Alterações guardadas no MongoDB!');
+                    setTimeout(() => {
+                      setEditingProduct(null);
+                      setEditSaveMsg('');
+                    }, 900);
+                  }}
+                  className="px-6 py-2.5 rounded-full bg-[#e6007a] hover:bg-[#c40068] text-white font-bold text-sm cursor-pointer"
+                >
+                  Guardar Alterações no MongoDB
+                </button>
+              </div>
             </div>
           </div>
         </div>
