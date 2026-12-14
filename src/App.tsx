@@ -114,7 +114,11 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    const minDelay = new Promise((resolve) => setTimeout(resolve, 550));
+    // Render the page immediately with local catalog; do not block UI on Render free-tier cold starts
+    const bootTimer = setTimeout(() => {
+      if (active) setIsBooting(false);
+    }, 450);
+
     const syncFromDb = async () => {
       try {
         const emailQuery =
@@ -132,7 +136,7 @@ export function App() {
         if (prodRes.ok) {
           const dbProds = await prodRes.json();
           if (Array.isArray(dbProds) && dbProds.length > 0) {
-            setProducts(dbProds);
+            if (active) setProducts(dbProds);
           } else {
             const seedRes = await fetch(apiUrl('/api/products/seed'), {
               method: 'POST',
@@ -141,39 +145,37 @@ export function App() {
             });
             if (seedRes.ok) {
               const seeded = await seedRes.json();
-              if (Array.isArray(seeded) && seeded.length > 0) setProducts(seeded);
+              if (active && Array.isArray(seeded) && seeded.length > 0) setProducts(seeded);
             }
           }
         }
         if (ordRes && ordRes.ok) {
           const dbOrders = await ordRes.json();
-          if (Array.isArray(dbOrders)) setOrders(dbOrders);
+          if (active && Array.isArray(dbOrders)) setOrders(dbOrders);
         }
         if (rfqRes && rfqRes.ok) {
           const dbRfqs = await rfqRes.json();
-          if (Array.isArray(dbRfqs)) setRfqs(dbRfqs);
+          if (active && Array.isArray(dbRfqs)) setRfqs(dbRfqs);
         }
         if (chatRes && chatRes.ok) {
           const dbChats = await chatRes.json();
-          if (Array.isArray(dbChats)) {
+          if (active && Array.isArray(dbChats)) {
             setChats(dbChats);
             if (dbChats.length > 0) setActiveThreadId(dbChats[0].id);
           }
         }
         if (userRes && userRes.ok) {
           const dbUsers = await userRes.json();
-          if (Array.isArray(dbUsers)) setUsers(dbUsers);
+          if (active && Array.isArray(dbUsers)) setUsers(dbUsers);
         }
       } catch {
         // Fallback to local catalog if API is offline
-      } finally {
-        await minDelay;
-        if (active) setIsBooting(false);
       }
     };
     syncFromDb();
     return () => {
       active = false;
+      clearTimeout(bootTimer);
     };
   }, [isLoggedIn, userEmail, userRole]);
 
