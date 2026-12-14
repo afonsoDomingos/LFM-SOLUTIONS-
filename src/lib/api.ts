@@ -1,4 +1,4 @@
-const DEFAULT_PROD_API = 'https://importador.onrender.com';
+const DEFAULT_PROD_API = 'https://lfm-solutions.onrender.com';
 
 export const API_BASE = (
   import.meta.env.VITE_API_URL || (import.meta.env.PROD ? DEFAULT_PROD_API : '')
