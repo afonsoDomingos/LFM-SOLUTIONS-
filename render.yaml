@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: lfm-solutions-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: MPESA_API_KEY
+        sync: false
+      - key: MPESA_PUBLIC_KEY
+        sync: false
+      - key: MPESA_SERVICE_PROVIDER_CODE
+        sync: false
+      - key: MPESA_BASE_URL
+        value: https://api.sandbox.vm.co.mz:18352
+      - key: EMOLA_API_KEY
+        sync: false
+      - key: EMOLA_PARTNER_CODE
+        sync: false
+      - key: EMOLA_SECRET
+        sync: false
+      - key: EMOLA_BASE_URL
+        sync: false

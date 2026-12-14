@@ -1,0 +1,789 @@
+import React, { useState } from 'react';
+import {
+  Package,
+  ClipboardList,
+  MessageSquare,
+  Heart,
+  Ship,
+  TrendingUp,
+  Plus,
+  Calculator,
+  ArrowLeft,
+  ShieldCheck,
+  CreditCard,
+  MapPin,
+  CheckCircle2,
+  Clock,
+  Store,
+  Trash2,
+  Pencil,
+  Users,
+  X,
+} from 'lucide-react';
+import {
+  CurrencyCode,
+  MozambiqueLocation,
+  Order,
+  Product,
+  RfqRequest,
+} from '../types';
+import { formatPrice } from '../data/catalog';
+
+export interface AdminUser {
+  _id: string;
+  name: string;
+  email: string;
+  role: 'admin' | 'buyer';
+}
+
+interface DashboardViewProps {
+  userName: string;
+  userRole: 'admin' | 'buyer';
+  isLoggedIn: boolean;
+  selectedLocation: MozambiqueLocation;
+  currency: CurrencyCode;
+  orders: Order[];
+  rfqs: RfqRequest[];
+  products: Product[];
+  users: AdminUser[];
+  favoritesCount: number;
+  chatsCount: number;
+  onBackToCatalog: () => void;
+  onOpenRfq: () => void;
+  onOpenLogistics: () => void;
+  onOpenSell: () => void;
+  onOpenMessages: () => void;
+  onOpenFavorites: () => void;
+  onSelectProduct: (p: Product) => void;
+  onUpdateOrder: (orderId: string, patch: Partial<Order>) => void;
+  onDeleteOrder: (orderId: string) => void;
+  onUpdateProduct: (productId: string, patch: Partial<Product>) => void;
+  onDeleteProduct: (productId: string) => void;
+  onUpdateRfqStatus: (rfqId: string, status: RfqRequest['status']) => void;
+  onDeleteRfq: (rfqId: string) => void;
+  onCreateUser: (name: string, email: string, password: string) => void;
+  onUpdateUserRole: (userId: string, role: 'admin' | 'buyer') => void;
+  onDeleteUser: (userId: string) => void;
+}
+
+type DashTab = 'overview' | 'orders' | 'rfqs' | 'catalog' | 'users';
+
+export const DashboardView: React.FC<DashboardViewProps> = ({
+  userName,
+  userRole,
+  isLoggedIn,
+  selectedLocation,
+  currency,
+  orders,
+  rfqs,
+  products,
+  users,
+  favoritesCount,
+  chatsCount,
+  onBackToCatalog,
+  onOpenRfq,
+  onOpenLogistics,
+  onOpenSell,
+  onOpenMessages,
+  onOpenFavorites,
+  onSelectProduct,
+  onUpdateOrder,
+  onDeleteOrder,
+  onUpdateProduct,
+  onDeleteProduct,
+  onUpdateRfqStatus,
+  onDeleteRfq,
+  onCreateUser,
+  onUpdateUserRole,
+  onDeleteUser,
+}) => {
+  const [tab, setTab] = useState<DashTab>('overview');
+  const [orderFilter, setOrderFilter] = useState<string>('ALL');
+  const [orderSearch, setOrderSearch] = useState<string>('');
+  const paidSalesMzn = orders
+    .filter((o) => o.paymentStatus?.startsWith('Pago') || o.status === 'Entregue')
+    .reduce((acc, o) => acc + o.totalMzn, 0);
+  const filteredOrders = orders.filter((o) => {
+    const matchStatus = orderFilter === 'ALL' || o.status === orderFilter;
+    const q = orderSearch.toLowerCase();
+    const matchQ =
+      !q ||
+      o.id.toLowerCase().includes(q) ||
+      (o.userEmail || '').toLowerCase().includes(q) ||
+      o.trackingCode.toLowerCase().includes(q);
+    return matchStatus && matchQ;
+  });
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editPrice, setEditPrice] = useState(0);
+  const [editMoq, setEditMoq] = useState(1);
+
+  const [newUserName, setNewUserName] = useState('');
+  const [newUserEmail, setNewUserEmail] = useState('');
+  const [newUserPass, setNewUserPass] = useState('');
+
+  const totalSpentMzn = orders.reduce((acc, o) => acc + o.totalMzn, 0);
+  const maxOrderMzn = Math.max(1, ...orders.map((o) => o.totalMzn));
+  const chartOrders = orders.slice(0, 6).reverse();
+
+  return (
+    <section className="max-w-[1440px] mx-auto px-4 lg:px-6 py-6 space-y-6">
+      {/* Top Hero Banner */}
+      <div className="bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#059669] rounded-3xl p-6 sm:p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-lg">
+        <div>
+          <div className="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-bold text-emerald-100 mb-2">
+            <ShieldCheck className="w-4 h-4" />
+            {userRole === 'admin'
+              ? 'Painel Administrativo · LFM Solutions'
+              : 'Dashboard LFM Solutions · Importação & Logística'}
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold">
+            Bem-vindo, {isLoggedIn ? userName : 'Visitante'}
+          </h1>
+          <p className="text-xs sm:text-sm text-emerald-100 mt-1 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="w-3.5 h-3.5" /> {selectedLocation.city} ({selectedLocation.port})
+            </span>
+            <span>·</span>
+            <span>Moeda ativa: {currency}</span>
+            <span>·</span>
+            <span>Conta Importador Verificado MZ</span>
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2.5">
+          <button
+            onClick={onOpenSell}
+            className="px-4 py-2.5 rounded-full bg-white text-[#059669] font-bold text-xs flex items-center gap-1.5 hover:bg-emerald-50 transition cursor-pointer"
+          >
+            <Plus className="w-4 h-4" /> Publicar Produto
+          </button>
+          <button
+            onClick={onOpenRfq}
+            className="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <ClipboardList className="w-4 h-4" /> Nova Cotação (RFQ)
+          </button>
+          <button
+            onClick={onBackToCatalog}
+            className="px-4 py-2.5 rounded-full border border-white/30 hover:bg-white/10 text-white font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" /> Voltar à Loja
+          </button>
+        </div>
+      </div>
+
+      {/* KPI Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-500">Volume Importado</span>
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+              <TrendingUp className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            {formatPrice(totalSpentMzn, currency)}
+          </div>
+          <div className="text-[11px] text-emerald-600 font-semibold mt-1">
+            {orders.length} {orders.length === 1 ? 'pedido registado' : 'pedidos registados'} no MongoDB
+          </div>
+        </div>
+
+        <div
+          onClick={() => setTab('orders')}
+          className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#059669] shadow-xs cursor-pointer transition"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-500">Pedidos & Contentores</span>
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+              <Package className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="text-2xl font-extrabold text-slate-900 mt-2">{orders.length}</div>
+          <div className="text-[11px] text-[#059669] font-semibold mt-1">
+            Ver rastreio Maputo / Beira / Nacala →
+          </div>
+        </div>
+
+        <div
+          onClick={() => setTab('rfqs')}
+          className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#059669] shadow-xs cursor-pointer transition"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-500">Cotações (RFQ)</span>
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+              <ClipboardList className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="text-2xl font-extrabold text-slate-900 mt-2">{rfqs.length}</div>
+          <div className="text-[11px] text-slate-500 mt-1">
+            Propostas de fábricas verificadas
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-500">Mensagens & Favoritos</span>
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+              <MessageSquare className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="flex items-center gap-4 mt-2">
+            <button onClick={onOpenMessages} className="text-left hover:text-[#059669] cursor-pointer">
+              <span className="text-xl font-extrabold text-slate-900 block">{chatsCount}</span>
+              <span className="text-[11px] text-slate-500">Conversas</span>
+            </button>
+            <div className="h-8 w-px bg-slate-200" />
+            <button onClick={onOpenFavorites} className="text-left hover:text-rose-600 cursor-pointer">
+              <span className="text-xl font-extrabold text-slate-900 flex items-center gap-1">
+                {favoritesCount} <Heart className="w-4 h-4 text-rose-500 fill-current" />
+              </span>
+              <span className="text-[11px] text-slate-500">Favoritos</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Navigation Tabs */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-1.5 flex flex-wrap gap-1 w-fit">
+        {[
+          { id: 'overview', label: 'Visão Geral' },
+          { id: 'orders', label: `Pedidos (${orders.length})` },
+          { id: 'rfqs', label: `Cotações RFQ (${rfqs.length})` },
+          { id: 'catalog', label: `Catálogo MongoDB (${products.length})` },
+          ...(userRole === 'admin' ? [{ id: 'users', label: `Utilizadores (${users.length})` }] : []),
+        ].map((t) => (
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id as DashTab)}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+              tab === t.id
+                ? 'bg-[#059669] text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Tab Content */}
+      {tab === 'overview' && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Import Chart & Quick Tools */}
+          <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-5">
+            <div>
+              <h3 className="font-extrabold text-sm text-slate-900">
+                Volume de Pedidos Reais (MongoDB)
+              </h3>
+              <p className="text-xs text-slate-500">
+                Consolidação África do Sul → Moçambique
+              </p>
+            </div>
+
+            {chartOrders.length === 0 ? (
+              <div className="h-44 flex items-center justify-center text-xs text-slate-400 border-b border-slate-100">
+                Ainda não existem pedidos registados na base de dados.
+              </div>
+            ) : (
+              <div className="h-44 flex items-end justify-between gap-3 pt-4 px-2 border-b border-slate-100">
+                {chartOrders.map((o) => (
+                  <div key={o.id} className="flex-1 flex flex-col items-center gap-2">
+                    <div
+                      style={{ height: `${Math.max(15, Math.round((o.totalMzn / maxOrderMzn) * 100))}%` }}
+                      className="w-full max-w-[36px] rounded-t-xl bg-gradient-to-t from-[#059669] to-[#60a5fa] transition-all"
+                      title={formatPrice(o.totalMzn, currency)}
+                    />
+                    <span className="text-[10px] font-semibold text-slate-500 pb-2 truncate max-w-[56px]">
+                      {o.id.slice(-5)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                onClick={onOpenLogistics}
+                className="p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 text-left transition cursor-pointer"
+              >
+                <Calculator className="w-4 h-4 text-[#059669] mb-1" />
+                <div className="text-xs font-bold text-slate-900">Simulador Frete</div>
+                <div className="text-[11px] text-slate-500">CBM + Alfândega MZ</div>
+              </button>
+              <button
+                onClick={onOpenSell}
+                className="p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 text-left transition cursor-pointer"
+              >
+                <Store className="w-4 h-4 text-[#059669] mb-1" />
+                <div className="text-xs font-bold text-slate-900">Publicar Produto</div>
+                <div className="text-[11px] text-slate-500">Cloudinary + MongoDB</div>
+              </button>
+            </div>
+          </div>
+
+          {/* Active Shipments & Payments */}
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+                <Ship className="w-4 h-4 text-[#059669]" /> Rastreio Logístico em Tempo Real
+              </h3>
+              <button
+                onClick={() => setTab('orders')}
+                className="text-xs font-semibold text-[#059669] hover:underline cursor-pointer"
+              >
+                Ver todos
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              {orders.slice(0, 3).map((ord) => (
+                <div
+                  key={ord.id}
+                  className="p-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={ord.items[0]?.image}
+                      alt=""
+                      className="w-12 h-12 rounded-xl object-cover border border-slate-200"
+                    />
+                    <div>
+                      <div className="text-xs font-extrabold text-slate-900">
+                        {ord.id} · <span className="text-[#059669]">{ord.trackingCode}</span>
+                      </div>
+                      <div className="text-xs text-slate-600 line-clamp-1">
+                        {ord.items[0]?.title}
+                      </div>
+                      <div className="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
+                        <span className="flex items-center gap-1">
+                          <Clock className="w-3 h-3" /> {ord.port} · ETA {ord.eta}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <span className="inline-block px-2.5 py-1 rounded-full bg-emerald-50 text-[#059669] text-[11px] font-bold">
+                      {ord.status}
+                    </span>
+                    <div className="text-xs font-extrabold text-slate-900 mt-1">
+                      {formatPrice(ord.totalMzn, currency)}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <span className="flex items-center gap-1.5">
+                <CreditCard className="w-4 h-4 text-[#059669]" />
+                Métodos ativos: M-Pesa, e-Mola, Millennium BIM, BCI
+              </span>
+              <span className="flex items-center gap-1 text-emerald-600 font-semibold">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Base de dados MongoDB conectada
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === 'orders' && (
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-extrabold text-base text-slate-900">
+                Controlo de Vendas, Pedidos & Contentores
+              </h3>
+              <p className="text-xs text-slate-500">
+                Vendas confirmadas: <strong className="text-emerald-600">{formatPrice(paidSalesMzn, currency)}</strong> · Total geral: <strong>{formatPrice(totalSpentMzn, currency)}</strong>
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                value={orderSearch}
+                onChange={(e) => setOrderSearch(e.target.value)}
+                placeholder="Pesquisar pedido, email ou rastreio..."
+                className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-[#059669]"
+              />
+              <select
+                value={orderFilter}
+                onChange={(e) => setOrderFilter(e.target.value)}
+                className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white"
+              >
+                <option value="ALL">Todos os Estados</option>
+                <option value="Aguardando Pagamento">Aguardando Pagamento</option>
+                <option value="Em Trânsito Marítimo">Em Trânsito Marítimo</option>
+                <option value="Desembaraço Aduaneiro (Maputo)">Desembaraço Aduaneiro</option>
+                <option value="Pronto para Levantamento">Pronto para Levantamento</option>
+                <option value="Entregue">Entregue</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="text-slate-500 border-b border-slate-200">
+              <tr>
+                <th className="pb-3 font-bold">Pedido / Cliente</th>
+                <th className="pb-3 font-bold">Mercadoria</th>
+                <th className="pb-3 font-bold">Porto / Rastreio</th>
+                <th className="pb-3 font-bold">Pagamento</th>
+                <th className="pb-3 font-bold">Estado Logístico</th>
+                <th className="pb-3 font-bold text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {filteredOrders.map((ord) => (
+                <tr key={ord.id} className="hover:bg-slate-50">
+                  <td className="py-3">
+                    <div className="font-bold text-slate-900">{ord.id}</div>
+                    {ord.userEmail && (
+                      <div className="text-[11px] text-slate-500">{ord.userEmail}</div>
+                    )}
+                  </td>
+                  <td className="py-3 max-w-xs truncate">{ord.items[0]?.title}</td>
+                  <td className="py-3">
+                    <div className="font-semibold">{ord.port}</div>
+                    <div className="text-[11px] text-slate-500">{ord.trackingCode}</div>
+                  </td>
+                  <td className="py-3">
+                    <div className="text-slate-700 font-medium">{ord.paymentMethod}</div>
+                    {userRole === 'admin' ? (
+                      <select
+                        value={ord.paymentStatus || 'Aguardando Confirmação'}
+                        onChange={(e) =>
+                          onUpdateOrder(ord.id, {
+                            paymentStatus: e.target.value as Order['paymentStatus'],
+                          })
+                        }
+                        className="mt-1 px-2 py-0.5 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 font-bold text-[10px] outline-none"
+                      >
+                        <option value="Pago (Stripe)">Pago (Stripe)</option>
+                        <option value="Pago (M-Pesa/e-Mola)">Pago (M-Pesa/e-Mola)</option>
+                        <option value="Aguardando Confirmação">Aguardando Confirmação</option>
+                        <option value="Reembolsado">Reembolsado</option>
+                      </select>
+                    ) : (
+                      <span className="inline-block mt-0.5 text-[10px] font-bold text-emerald-700">
+                        {ord.paymentStatus || 'Aguardando Confirmação'}
+                      </span>
+                    )}
+                  </td>
+                  <td className="py-3">
+                    {userRole === 'admin' ? (
+                      <select
+                        value={ord.status}
+                        onChange={(e) =>
+                          onUpdateOrder(ord.id, { status: e.target.value as Order['status'] })
+                        }
+                        className="px-2.5 py-1 rounded-xl border border-emerald-200 bg-emerald-50 text-[#059669] font-bold text-[11px] outline-none"
+                      >
+                        <option value="Aguardando Pagamento">Aguardando Pagamento</option>
+                        <option value="Em Trânsito Marítimo">Em Trânsito Marítimo</option>
+                        <option value="Desembaraço Aduaneiro (Maputo)">Desembaraço Aduaneiro (Maputo)</option>
+                        <option value="Pronto para Levantamento">Pronto para Levantamento</option>
+                        <option value="Entregue">Entregue</option>
+                      </select>
+                    ) : (
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-[#059669] font-bold text-[11px]">
+                        {ord.status}
+                      </span>
+                    )}
+                  </td>
+                  <td className="py-3 text-right font-extrabold text-[#059669]">
+                    <div className="flex items-center justify-end gap-2">
+                      <span>{formatPrice(ord.totalMzn, currency)}</span>
+                      {userRole === 'admin' && (
+                        <button
+                          onClick={() => onDeleteOrder(ord.id)}
+                          title="Apagar pedido"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          </div>
+        </div>
+      )}
+
+      {tab === 'rfqs' && (
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="font-extrabold text-base text-slate-900">
+              Solicitações de Cotação (RFQ)
+            </h3>
+            <button
+              onClick={onOpenRfq}
+              className="px-4 py-2 rounded-full bg-[#059669] text-white font-bold text-xs cursor-pointer"
+            >
+              + Nova Cotação
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {rfqs.map((r) => (
+              <div key={r.id} className="p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-[#059669]">{r.id}</span>
+                  <div className="flex items-center gap-1.5">
+                    {userRole === 'admin' ? (
+                      <select
+                        value={r.status}
+                        onChange={(e) =>
+                          onUpdateRfqStatus(r.id, e.target.value as RfqRequest['status'])
+                        }
+                        className="px-2 py-0.5 rounded-xl border border-emerald-200 bg-emerald-50 text-[#059669] text-[11px] font-bold outline-none"
+                      >
+                        <option value="Aguardando Cotações">Aguardando Cotações</option>
+                        <option value="3 Cotações Recebidas">3 Cotações Recebidas</option>
+                        <option value="Em Negociação">Em Negociação</option>
+                      </select>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#059669] text-[11px] font-bold">
+                        {r.status}
+                      </span>
+                    )}
+                    {userRole === 'admin' && (
+                      <button
+                        onClick={() => onDeleteRfq(r.id)}
+                        title="Apagar cotação"
+                        className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="font-bold text-sm text-slate-900">{r.productName}</div>
+                <div className="text-xs text-slate-500">
+                  {r.quantity} {r.unit} · Destino: {r.destinationCity} · Alvo: {r.targetPriceMzn}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {tab === 'catalog' && (
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="font-extrabold text-base text-slate-900">
+                Catálogo Sincronizado (MongoDB + Cloudinary)
+              </h3>
+              <p className="text-xs text-slate-500">
+                Clique em qualquer produto para editar/visualizar ou publique um novo item.
+              </p>
+            </div>
+            <button
+              onClick={onOpenSell}
+              className="px-4 py-2 rounded-full bg-[#059669] text-white font-bold text-xs cursor-pointer"
+            >
+              + Publicar Produto
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {products.map((p) => (
+              <div
+                key={p.id}
+                onClick={() => onSelectProduct(p)}
+                className="p-3 rounded-2xl border border-slate-200 hover:border-[#059669] flex items-center gap-3 cursor-pointer transition"
+              >
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  className="w-14 h-14 rounded-xl object-cover shrink-0 border border-slate-100"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-bold text-slate-900 line-clamp-1">{p.title}</div>
+                  <div className="text-[11px] text-slate-500">
+                    {p.supplierName} · MOQ {p.moq}
+                  </div>
+                  <div className="text-xs font-extrabold text-[#059669] mt-0.5">
+                    {formatPrice(p.minPriceMzn, currency)}
+                  </div>
+                </div>
+                {userRole === 'admin' && (
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setEditingProduct(p);
+                        setEditTitle(p.title);
+                        setEditPrice(p.minPriceMzn);
+                        setEditMoq(p.moq);
+                      }}
+                      title="Editar produto"
+                      className="p-2 rounded-xl text-slate-400 hover:text-[#059669] hover:bg-emerald-50 cursor-pointer"
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onDeleteProduct(p.id);
+                      }}
+                      title="Remover produto"
+                      className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {tab === 'users' && userRole === 'admin' && (
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-5">
+          <div className="flex items-center gap-2">
+            <Users className="w-5 h-5 text-[#059669]" />
+            <h3 className="font-extrabold text-base text-slate-900">
+              Gestão de Utilizadores (MongoDB)
+            </h3>
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!newUserEmail || !newUserPass) return;
+              onCreateUser(newUserName || 'Importador MZ', newUserEmail, newUserPass);
+              setNewUserName('');
+              setNewUserEmail('');
+              setNewUserPass('');
+            }}
+            className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100"
+          >
+            <input
+              required
+              value={newUserName}
+              onChange={(e) => setNewUserName(e.target.value)}
+              placeholder="Nome"
+              className="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"
+            />
+            <input
+              type="email"
+              required
+              value={newUserEmail}
+              onChange={(e) => setNewUserEmail(e.target.value)}
+              placeholder="Email"
+              className="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"
+            />
+            <input
+              type="password"
+              required
+              value={newUserPass}
+              onChange={(e) => setNewUserPass(e.target.value)}
+              placeholder="Senha"
+              className="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"
+            />
+            <button
+              type="submit"
+              className="px-4 py-2 rounded-xl bg-[#059669] text-white font-bold text-xs hover:bg-[#047857] cursor-pointer"
+            >
+              + Criar Utilizador
+            </button>
+          </form>
+
+          <div className="divide-y divide-slate-100">
+            {users.map((u) => (
+              <div key={u._id} className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div>
+                  <div className="font-bold text-slate-900">{u.name}</div>
+                  <div className="text-slate-500">{u.email}</div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <select
+                    value={u.role}
+                    onChange={(e) => onUpdateUserRole(u._id, e.target.value as 'admin' | 'buyer')}
+                    className="px-2.5 py-1 rounded-xl border border-slate-200 bg-white font-bold text-xs"
+                  >
+                    <option value="buyer">Comprador</option>
+                    <option value="admin">Administrador</option>
+                  </select>
+                  <button
+                    onClick={() => onDeleteUser(u._id)}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                    title="Apagar utilizador"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Modal Editar Produto */}
+      {editingProduct && (
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-extrabold text-base text-slate-900">Editar Produto</h3>
+              <button
+                onClick={() => setEditingProduct(null)}
+                className="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="font-bold text-slate-700 block mb-1">Título</label>
+                <input
+                  value={editTitle}
+                  onChange={(e) => setEditTitle(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Preço Mínimo (MTn)</label>
+                  <input
+                    type="number"
+                    value={editPrice}
+                    onChange={(e) => setEditPrice(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">MOQ</label>
+                  <input
+                    type="number"
+                    min="1"
+                    value={editMoq}
+                    onChange={(e) => setEditMoq(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                  />
+                </div>
+              </div>
+              <button
+                onClick={() => {
+                  onUpdateProduct(editingProduct.id, {
+                    title: editTitle,
+                    minPriceMzn: editPrice,
+                    moq: editMoq,
+                  });
+                  setEditingProduct(null);
+                }}
+                className="w-full py-2.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm cursor-pointer"
+              >
+                Guardar Alterações no MongoDB
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
